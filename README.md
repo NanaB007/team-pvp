@@ -8,12 +8,13 @@
 
 ![Version](https://img.shields.io/badge/version-4.6-f0c95f?style=for-the-badge&labelColor=16181d)
 ![Android](https://img.shields.io/badge/Android-7_et_plus-30a46c?style=for-the-badge&labelColor=16181d&logo=android&logoColor=white)
-![Langue](https://img.shields.io/badge/langue-fran%C3%A7ais-3b82f6?style=for-the-badge&labelColor=16181d)
+![iPhone](https://img.shields.io/badge/iPhone-Safari-3b82f6?style=for-the-badge&labelColor=16181d&logo=safari&logoColor=white)
 ![Prix](https://img.shields.io/badge/gratuit-sans_pub-9b5de5?style=for-the-badge&labelColor=16181d)
 
-### [📲 Android : télécharger](https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.6.apk) &nbsp;·&nbsp; [🍎 iPhone : ouvrir](https://nanab007.github.io/team-pvp/iphone/)
+<a href="https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.6.apk"><img src="docs/images/bouton-android.png" width="330" alt="Android : télécharger l'appli"></a>
+<a href="https://nanab007.github.io/team-pvp/iphone/"><img src="docs/images/bouton-iphone.png" width="330" alt="iPhone : ouvrir dans Safari"></a>
 
-[Installer sur Android](docs/INSTALLER.md) · [Installer sur iPhone](docs/IPHONE.md) · [Ce qui a changé](CHANGELOG.md) · [Signaler un problème](https://github.com/NanaB007/team-pvp/issues)
+[Guide Android](docs/INSTALLER.md) · [Guide iPhone](docs/IPHONE.md) · [Ce qui a changé](CHANGELOG.md) · [Signaler un problème](https://github.com/NanaB007/team-pvp/issues)
 
 <sub>Projet de fan, non officiel. *Unofficial fan app that builds your best PvP team from the characters you own. French only.*</sub>
 
@@ -25,28 +26,34 @@
 
 ![Lis, calcule, joue](docs/images/etapes.png)
 
-1. **Lis** : une petite bulle se pose sur le jeu. Elle lit tes persos et tes équipements.
-2. **Calcule** : l'appli cherche les teams les plus fortes que tu peux faire.
-3. **Joue** : l'appli te guide pour refaire la team dans le jeu.
+## Installer
+
+| | 🤖 Android | 📱 iPhone |
+|:---:|---|---|
+| **1** | [Télécharge l'appli](https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.6.apk) et ouvre-la | [Ouvre la page](https://nanab007.github.io/team-pvp/iphone/) dans Safari |
+| **2** | Accepte l'installation | **Partager**, puis **Sur l'écran d'accueil** |
+| **3** | Touche **Lire mon écran** | Touche **Lire ma vidéo** |
+| **Comment elle lit** | Une petite bulle se pose sur le jeu | Tu filmes ton écran, elle lit la vidéo |
+| | [Guide complet](docs/INSTALLER.md) | [Guide complet](docs/IPHONE.md) |
 
 ## Les pages
 
-### Ma team
+### 🏆 Ma team
 Ta meilleure team, avec les équipements à mettre.
 
 ![La page Ma team](docs/images/ma-team.png)
 
-### À farmer
+### 🎯 À farmer
 Les équipements à améliorer, les persos à monter et les Zenkai.
 
 ![La page À farmer](docs/images/a-farmer.png)
 
-### Méta
+### 📈 Méta
 Les teams les plus fortes du moment, et la plus proche de tes persos.
 
 ![La page Méta](docs/images/meta.png)
 
-### Et aussi
+### ✨ Et aussi
 
 ![Créer une team, fiche d'un perso, Vérifier, Persos](docs/images/galerie.png)
 
@@ -54,21 +61,14 @@ Les teams les plus fortes du moment, et la plus proche de tes persos.
 - **Vérifier** : analyse n'importe quelle team et dit quoi améliorer.
 - **Persos** : ta collection, avec Sauvegarder et Restaurer.
 
-## Installer sur Android en 3 étapes
+## Sur iPhone
 
-1. Télécharge l'APK sur ton téléphone et ouvre-le.
-2. Accepte l'installation, puis ouvre **Team PvP**.
-3. Touche **Lire mon écran** et laisse-toi guider.
+![Filme, l'appli lit, ta team](docs/images/iphone.png)
 
-Besoin d'aide ? Le [guide complet](docs/INSTALLER.md) explique tout.
+Apple interdit les bulles posées sur un autre jeu. Alors tu filmes ton écran, et l'appli lit la vidéo. Elle reste dans ton téléphone.
 
-## Et sur iPhone ?
-
-Pas de bulle : Apple l'interdit. À la place, tu filmes ton écran en faisant défiler tes persos, et l'appli lit la vidéo.
-
-![Team PvP sur iPhone](docs/images/iphone.png)
-
-C'est tout nouveau, et pas encore testé sur un vrai iPhone. [Le guide iPhone](docs/IPHONE.md) explique tout.
+> [!NOTE]
+> La version iPhone est toute nouvelle. Elle n'a pas encore été testée sur un vrai iPhone. Un souci ? [Dis-le ici](https://github.com/NanaB007/team-pvp/issues).
 
 ## Comment l'appli choisit
 
@@ -95,7 +95,7 @@ Ces teams ont aussi servi à régler le calcul. En vrai, le résultat peut être
 
 ## Ce que l'appli ne fait pas
 
-- Elle ne touche pas au jeu et ne joue pas à ta place : la bulle **regarde** seulement.
+- Elle ne touche pas au jeu et ne joue pas à ta place : elle **regarde** seulement.
 - Elle n'envoie pas tes persos : ils restent sur ton téléphone. Elle regarde seulement sur Internet s'il existe une mise à jour.
 - Elle ne va jamais dans la boutique et ne fait aucun achat.
 
@@ -108,6 +108,7 @@ appli/         le code de l'appli
   assets/donnees.js    persos, équipements, méta
   src/                 la bulle et la lecture de l'écran (Java)
   construire.sh        fabrique l'APK
+iphone/        la version iPhone (page web)
 donnees/       la méta, facile à modifier
 docs/          les guides et les images
 telecharger/   l'APK
