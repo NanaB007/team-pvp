@@ -1,5 +1,5 @@
 /* L'appli marche sans Internet. Une nouvelle version arrive toute seule : elle est prise au lancement suivant. */
-const V="teampvp-4.6-02d7ee5431",A="../appli/assets/",BASE=["./","index.html","iphone.js","lecteur.js","compare.wasm","dessins.json","dessins.webp","icone.png","manifest.webmanifest",A+"donnees.js",A+"maj.js",A+"moteur.js"];
+const V="teampvp-4.6-92896544cc",A="../appli/assets/",BASE=["./","index.html","iphone.js","lecteur.js","compare.wasm","dessins.json","dessins.webp","icone.png","manifest.webmanifest",A+"donnees.js",A+"maj.js",A+"moteur.js"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(BASE.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith("teampvp-")&&k!==V&&k!=="teampvp-images").map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{

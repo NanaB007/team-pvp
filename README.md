@@ -16,6 +16,8 @@
 
 [Guide Android](docs/INSTALLER.md) · [Guide iPhone](docs/IPHONE.md) · [Ce qui a changé](CHANGELOG.md) · [Signaler un problème](https://github.com/NanaB007/team-pvp/issues)
 
+Créé par **[NanaB007](https://github.com/NanaB007)**
+
 <sub>Projet de fan, non officiel. *Unofficial fan app that builds your best PvP team from the characters you own. French only.*</sub>
 
 </div>
@@ -115,6 +117,14 @@ telecharger/   l'APK
 ```
 
 Pour fabriquer l'appli ou changer la méta : [docs/FABRIQUER.md](docs/FABRIQUER.md)
+
+## Qui a fait ce projet
+
+<a href="https://github.com/NanaB007"><img src="https://github.com/NanaB007.png?size=160" width="80" alt="NanaB007"></a>
+
+**[NanaB007](https://github.com/NanaB007)** : l'idée, les choix, le style et les tests sur téléphone.
+
+Le code a été écrit avec l'aide de Claude, une IA.
 
 ## À savoir
 

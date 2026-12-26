@@ -317,7 +317,7 @@ $("intro").append(LOGO());
 $("aide").onclick=()=>{
   const T={team:"Ta meilleure team, avec tes persos.",farm:"Les équipements, supports et Zenkai à chercher.",verif:"Mets la team de quelqu'un : je dis quoi améliorer.",meta:"Les statistiques des meilleurs joueurs, et des teams conseillées.",persos:"Tout ce que tu as. Touche pour corriger."};
   ouvrir(el("h2","","À quoi sert chaque page ?"),el("div","guide",PAGES.map(([k,t,d])=>el("p","",svg(d),el("span","",el("b","",t),T[k])))),
-    el("p","boost","Les données du jeu datent du "+(MOBILE?DONNEES.date:"23/12/2026")+". Les % sont des estimations. L'appli marche sans Internet. Elle va seulement chercher les mises à jour : elle n'envoie rien sur toi. Elle n'est pas officielle : le jeu et ses images appartiennent à leurs auteurs."),el("p","gris","Version 4.6"),BULLE&&Android.chercher&&clic(el("button","vide2","Chercher une mise à jour"),e=>{e.target.disabled=true;e.target.textContent="Je cherche…";majManuel=true;Android.chercher()}));
+    el("p","boost","Les données du jeu datent du "+(MOBILE?DONNEES.date:"23/12/2026")+". Les % sont des estimations. L'appli marche sans Internet. Elle va seulement chercher les mises à jour : elle n'envoie rien sur toi. Elle n'est pas officielle : le jeu et ses images appartiennent à leurs auteurs."),el("p","gris","Version 4.6 · Créé par NanaB007"),BULLE&&Android.chercher&&clic(el("button","vide2","Chercher une mise à jour"),e=>{e.target.disabled=true;e.target.textContent="Je cherche…";majManuel=true;Android.chercher()}));
 };
 
 // ---- page 2 : a farmer
