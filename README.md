@@ -11,9 +11,9 @@
 ![Langue](https://img.shields.io/badge/langue-fran%C3%A7ais-3b82f6?style=for-the-badge&labelColor=16181d)
 ![Prix](https://img.shields.io/badge/gratuit-sans_pub-9b5de5?style=for-the-badge&labelColor=16181d)
 
-### [📲 Télécharger l'appli](https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.6.apk)
+### [📲 Android : télécharger](https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.6.apk) &nbsp;·&nbsp; [🍎 iPhone : ouvrir](https://nanab007.github.io/team-pvp/iphone/)
 
-[Comment l'installer](docs/INSTALLER.md) · [Ce qui a changé](CHANGELOG.md) · [Signaler un problème](https://github.com/NanaB007/team-pvp/issues)
+[Installer sur Android](docs/INSTALLER.md) · [Installer sur iPhone](docs/IPHONE.md) · [Ce qui a changé](CHANGELOG.md) · [Signaler un problème](https://github.com/NanaB007/team-pvp/issues)
 
 <sub>Projet de fan, non officiel. *Unofficial fan app that builds your best PvP team from the characters you own. French only.*</sub>
 
@@ -54,13 +54,21 @@ Les teams les plus fortes du moment, et la plus proche de tes persos.
 - **Vérifier** : analyse n'importe quelle team et dit quoi améliorer.
 - **Persos** : ta collection, avec Sauvegarder et Restaurer.
 
-## Installer en 3 étapes
+## Installer sur Android en 3 étapes
 
 1. Télécharge l'APK sur ton téléphone et ouvre-le.
 2. Accepte l'installation, puis ouvre **Team PvP**.
 3. Touche **Lire mon écran** et laisse-toi guider.
 
 Besoin d'aide ? Le [guide complet](docs/INSTALLER.md) explique tout.
+
+## Et sur iPhone ?
+
+Pas de bulle : Apple l'interdit. À la place, tu filmes ton écran en faisant défiler tes persos, et l'appli lit la vidéo.
+
+![Team PvP sur iPhone](docs/images/iphone.png)
+
+C'est tout nouveau, et pas encore testé sur un vrai iPhone. [Le guide iPhone](docs/IPHONE.md) explique tout.
 
 ## Comment l'appli choisit
 

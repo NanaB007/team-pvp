@@ -158,7 +158,7 @@ main{overflow-x:clip}
 <!--MOTEUR-->
 <script>
 "use strict";
-const MOBILE=typeof Moteur!=="undefined";
+const MOBILE=typeof Moteur!=="undefined",WEB=MOBILE&&typeof TEAMPVP_WEB!=="undefined",RACINE=WEB?TEAMPVP_WEB.racine:"";      // WEB : la version iPhone, dans Safari
 /** Memoire de l'appli. Dans l'APK, Android l'ecrit tout de suite : rien n'est perdu si on ferme l'appli juste apres. */
 const memo={
   lire(k){let v=null;if(typeof Android!=="undefined"&&Android.lire)v=Android.lire(k)||null;return v??localStorage.getItem(k)},
@@ -174,7 +174,7 @@ const svg=(d,c="")=>{const t=document.createElement("template");t.innerHTML=`<sv
 function clic(e,f){e.onclick=f;return e}
 
 // ---- images : l'appareil d'abord, puis le site, puis 2 lettres
-const adresses=(x,equip)=>MOBILE?[equip?"img/e/"+x:"img/p/"+x+".webp",MAJ.image(equip?x.replace(/\.\w+$/,""):x)].filter(Boolean):equip?["/equip/"+x,"/equip/"+x+"?2"]:["/icone/"+x,"/icone/"+x+"?2"];
+const adresses=(x,equip)=>MOBILE?[RACINE+(equip?"img/e/"+x:"img/p/"+x+".webp"),MAJ.image(equip?x.replace(/\.\w+$/,""):x)].filter(Boolean):equip?["/equip/"+x,"/equip/"+x+"?2"]:["/icone/"+x,"/icone/"+x+"?2"];
 function image(x,nom,taille="",equip=false,couleur){
   const b=el("div","ico "+(equip?"":"p ")+taille),l=x?adresses(x,equip):[];let n=0;
   if(couleur)b.style.setProperty("--c",COUL[couleur]||couleur);
@@ -268,7 +268,7 @@ async function eviter(c,oui){
   MOI.evite=[...evites().filter(x=>x!==c),...(oui?[c]:[])];choisir(CHOIX?.proud?{proud:true}:null);sauver();$("fiche").close();await aller("team");
 }
 const barreEvites=()=>MOBILE&&evites().length>0&&bloc("Persos que tu évites","Je ne les mets plus dans tes teams. Touche un perso pour le remettre.",el("div","barre",evites().map(c=>{const b=clic(el("button","vide2 evite",face(Moteur.catalogue(MOI).persos.find(p=>p.code===c),"s"),el("span","",Moteur.nom(c))),()=>eviter(c,false));b.setAttribute("aria-label","Remettre "+Moteur.nom(c));return b})));
-const sansSac=()=>BULLE&&!MOI.sac.length&&el("div","carte manque",el("h3","","Tes équipements sont vides"),el("div","etapes",[["1.","Touche « Lire mon écran »."],["2.","Dans le jeu, touche une case d'équipement d'un perso. La liste s'ouvre."],["3.","Touche la bulle, puis fais défiler doucement jusqu'en bas."],["4.","Vérifie que le nombre d'équipements monte dans la bulle."]].map(([a,b])=>el("p","",el("b","",a+" "),b))),clic(el("button","plein","Lire mon écran"),lireEcran));
+const sansSac=()=>LIT&&!MOI.sac.length&&el("div","carte manque",el("h3","","Tes équipements sont vides"),WEB?el("p","","Dans le jeu, ouvre la liste des équipements d'un perso. Filme en faisant défiler."):el("div","etapes",[["1.","Touche « Lire mon écran »."],["2.","Dans le jeu, touche une case d'équipement d'un perso. La liste s'ouvre."],["3.","Touche la bulle, puis fais défiler doucement jusqu'en bas."],["4.","Vérifie que le nombre d'équipements monte dans la bulle."]].map(([a,b])=>el("p","",el("b","",a+" "),b))),clic(el("button","plein",LIRE),lireEcran));
 let proudC=!!CHOIX?.proud;
 function choisir(o,garderD){CHOIX=o;if(!garderD)D=null;try{memo.garder("choix",JSON.stringify(o))}catch{}}
 /** avec = code d'un perso qui doit combattre, ou rien. Les teams arrivent une par une : l'appli ne se fige pas. */
@@ -307,8 +307,8 @@ function vide(){
   if(!MOBILE)return bloc("Pas encore de team","Il faut au moins 6 persos.",note("Lance d'abord le bot (12-placer-pvp-test.bat) pour lire tes persos."));
   const n=Object.keys(MOI.persos).length;
   return el("section","accueil",LOGO(),el("h2","",n?"Encore "+(6-n)+" perso"+(6-n>1?"s":""):"Bienvenue !"),el("p","gris","Dis-moi quels persos tu as. Je trouve ta meilleure team."),
-    el("div","etapes",[["1. Tes persos","La bulle les lit sur ton écran."],["2. Tes équipements","Pareil, dans leur liste."],["3. Ta team","Elle s'affiche ici, avec les conseils."]].map(([a,b])=>el("p","",el("b","",a),b))),
-    el("div","barre",clic(el("button","plein",BULLE?"Lire mon écran":"Importer depuis le PC"),()=>BULLE?lireEcran():$("fichier").click()),clic(el("button","vide2","Choisir à la main"),()=>{galerie="tous";aller("persos")})));
+    el("div","etapes",[["1. Tes persos",WEB?"Filme ta liste. Je lis la vidéo.":"La bulle les lit sur ton écran."],["2. Tes équipements","Pareil, dans leur liste."],["3. Ta team","Elle s'affiche ici, avec les conseils."]].map(([a,b])=>el("p","",el("b","",a),b))),
+    el("div","barre",clic(el("button","plein",LIT?LIRE:"Importer depuis le PC"),()=>LIT?lireEcran():$("fichier").click()),clic(el("button","vide2","Choisir à la main"),()=>{galerie="tous";aller("persos")})));
 }
 $("intro").append(LOGO());
 $("aide").onclick=()=>{
@@ -364,7 +364,7 @@ function ficheMeta(p){
 function vueStats(){
   const l=releve(),S=Moteur.stats(l),aMoi=p=>({...p,a_toi:p.code in MOI.persos}),m=D.meta,tous=l.map((t,k)=>[t,"Joueur "+(k+1)]).reverse();
   const conseil=m.teams.map(t=>[[...t.trio,...t.banc].map(p=>[p.code,p.etoiles??7,0]),t.nom]).filter(([t])=>t.length===6),vus=(RELEVE.l.length?tous:tous.reverse());
-  const boutons=el("div","barre",clic(el("button","plein",BULLE?"Lire des joueurs":"Lire des joueurs (sur l'APK)"),lireJoueurs),RELEVE.l.length>0&&clic(el("button","vide2","Repartir de zéro"),()=>ouvrir(el("h2","","Repartir de zéro ?"),el("p","gris","J'efface les "+l.length+" teams. Fais-le quand une nouvelle saison commence."),el("div","actions",clic(el("button","plein","Effacer"),()=>{RELEVE={base:false,l:[]};garderR();$("fiche").close();aller("meta")})))));
+  const boutons=el("div","barre",clic(el("button","plein",LIT?"Lire des joueurs":"Lire des joueurs (sur l'APK)"),lireJoueurs),RELEVE.l.length>0&&clic(el("button","vide2","Repartir de zéro"),()=>ouvrir(el("h2","","Repartir de zéro ?"),el("p","gris","J'efface les "+l.length+" teams. Fais-le quand une nouvelle saison commence."),el("div","actions",clic(el("button","plein","Effacer"),()=>{RELEVE={base:false,l:[]};garderR();$("fiche").close();aller("meta")})))));
   const off=Moteur.topOfficiel().map(aMoi),jauge=(t,p)=>{const i=el("i");i.style.width=p+"%";return el("div","jauge",t+" ",el("b","or",p+" %"),el("div","",i))};
   const joues=off.length>=3?bloc("Les plus joués","Top 20 officiel du jeu, publié le 10/12/2026. La nouvelle saison vient de commencer : le prochain arrivera plus tard.",podium(off,p=>[jaiPas(p,1)],true),el("div","liste",off.slice(3,plusStats?20:6).map(p=>perso(p,puce("N° "+p.rang,"o"),jaiPas(p)))),el("div","barre",clic(el("button","vide2",plusStats?"Voir moins":"Voir les 20"),()=>{plusStats=!plusStats;const y=scrollY;vueMeta();scrollTo(0,y)})))
     :S.persos.length>=3&&bloc("Les plus joués",l.length+" teams analysées.",podium(S.persos.map(aMoi),p=>[el("span","gros",p.pct+" %"),jaiPas(p,1)],true));
@@ -372,9 +372,10 @@ function vueStats(){
   return [conseil.length>0&&bloc("Les teams les plus fortes","De la plus forte à la moins forte. Classées avec les joueurs du haut du classement et 4 sites, le 25/12/2026.",mien&&mien[1]>=3&&el("div","carte pour-toi",el("h3","","La plus proche pour toi : "+mien[0]),el("p","gris",mien[1]===6?"Tu as les 6 persos.":"Tu as déjà "+mien[1]+" persos sur 6.")),replier("conseil",conseil.map(([t,n],k)=>carteTeam(t,k+1+". "+n,false,true)),2,"teams")),
     vus.length>0&&bloc("Teams des meilleurs joueurs","De vraies teams du classement. Touche un perso pour voir ses équipements conseillés.",replier("joueurs",vus.map(([t,n])=>carteTeam(t,n)),2,"teams")),
     joues,Moteur.horsListe().length>0&&bloc("Très forts aussi","Absents du Top 20 officiel, souvent car trop récents.",replier("hors",Moteur.horsListe().map(aMoi).map(p=>perso(p,jaiPas(p),p.code==="DBL102-04U"&&puce("Tout nouveau : pas encore classé"))),3,"persos")),
-    bloc("Mettre à jour",l.length+" teams de joueurs dans l'appli. Tu peux en ajouter avec la bulle.",boutons)];
+    bloc("Mettre à jour",l.length+" teams de joueurs dans l'appli. Tu peux en ajouter"+(WEB?".":" avec la bulle."),boutons)];
 }
 function lireJoueurs(){
+  if(WEB)return Web.demander("joueurs");
   if(!BULLE)return ouvrir(el("h2","","Seulement sur ton téléphone"),el("p","gris","La bulle existe dans l'APK."));
   ouvrir(el("h2","","Lire des joueurs"),el("p","gris","Plus tu en lis, plus les statistiques sont justes. Vise 20 joueurs."),el("div","etapes",[["1. Affiche la bulle","Choisis « tout l'écran »."],["2. Ouvre le classement","Puis touche un joueur, pour voir « Équipe actuelle »."],["3. Touche la bulle","Elle devient verte, et le nombre monte à 1."],["4. Joueur suivant","Reviens au classement et ouvre un autre joueur. Laisse la bulle verte : elle compte toute seule."],["5. Retouche la bulle","Puis « Voir les statistiques »."]].map(([a,b])=>el("p","",el("b","",a),b))),
     el("div","actions",clic(el("button","plein","Afficher la bulle"),()=>{$("fiche").close();Android.bulle()})));
@@ -419,7 +420,7 @@ async function vuePersos(){
       if(MOBILE)c.onclick=()=>eq?(API.equip(x),remplir()):modifier(x);return c}));
   };
   q.oninput=()=>{cherche=q.value;remplir()};
-  montrer(MOBILE&&el("div","barre",BULLE&&clic(el("button","plein",Object.keys(MOI.persos).length?"Scanner à nouveau":"Lire mon écran"),lireEcran),clic(el("button",BULLE?"vide2":"plein","Importer depuis le PC"),()=>$("fichier").click()),BULLE&&Android.copier&&Object.keys(MOI.persos).length>0&&clic(el("button","vide2","Sauvegarder"),sauvegarder),BULLE&&clic(el("button","vide2","Restaurer"),restaurer),Object.keys(MOI.persos).length+MOI.sac.length>0&&clic(el("button","vide2","Remettre à zéro"),remettre)),choix([["moi","À moi"],["tous","Tous"],["equip","Équipements"]],galerie,k=>{galerie=k;vuePersos()}),q,el("div","",compte),g,
+  montrer(MOBILE&&el("div","barre",LIT&&clic(el("button","plein",Object.keys(MOI.persos).length&&!WEB?"Scanner à nouveau":LIRE),lireEcran),!WEB&&clic(el("button",BULLE?"vide2":"plein","Importer depuis le PC"),()=>$("fichier").click()),(WEB||BULLE&&Android.copier)&&Object.keys(MOI.persos).length>0&&clic(el("button","vide2","Sauvegarder"),sauvegarder),LIT&&clic(el("button","vide2","Restaurer"),restaurer),Object.keys(MOI.persos).length+MOI.sac.length>0&&clic(el("button","vide2","Remettre à zéro"),remettre)),choix([["moi","À moi"],["tous","Tous"],["equip","Équipements"]],galerie,k=>{galerie=k;vuePersos()}),q,el("div","",compte),g,
     !MOBILE&&note("Pour ton téléphone : ",clic(el("button","","Télécharger mon fichier"),()=>{location.href="/export?compte="+encodeURIComponent($("compte").value)+"&fichier=1"})));
   remplir();
 }
@@ -494,7 +495,7 @@ function vueVerif(){
   montrer(
     bloc("Vérifier une team","",choix([["normal","Normale","3 se battent"],["proud","PROUD","Les 6 se battent"]],proud?"proud":"normal",k=>{V.mode=k;garderV();vueVerif()}),
       el("p","gris",proud?"Round 1 : équipe A. Round 2 : équipe B. À 1 partout, un 3e round. Les 6 portent des équipements.":"3 persos se battent. Les 3 du banc donnent leurs boosts."),
-      el("div","barre",BULLE&&clic(el("button","vide2","Lire une team"),lireTeam),D?.team?.length>5&&clic(el("button","vide2","Prendre ma team"),()=>{const t=D.mode==="proud"?D.team:[...D.team].sort((a,b)=>b.combat-a.combat||b.leader-a.leader);V.l=t.map(p=>({code:p.code,e:p.etoiles,z:p.zenkai||0,q:p.equip?.map(e=>e.k)||[]}));V.mode=D.mode==="proud"?"proud":"normal";garderV();vueVerif()}),V.l.some(Boolean)&&clic(el("button","vide2","Vider"),()=>{V.l=V.l.map(()=>null);garderV();vueVerif()}))),
+      el("div","barre",LIT&&clic(el("button","vide2","Lire une team"),lireTeam),D?.team?.length>5&&clic(el("button","vide2","Prendre ma team"),()=>{const t=D.mode==="proud"?D.team:[...D.team].sort((a,b)=>b.combat-a.combat||b.leader-a.leader);V.l=t.map(p=>({code:p.code,e:p.etoiles,z:p.zenkai||0,q:p.equip?.map(e=>e.k)||[]}));V.mode=D.mode==="proud"?"proud":"normal";garderV();vueVerif()}),V.l.some(Boolean)&&clic(el("button","vide2","Vider"),()=>{V.l=V.l.map(()=>null);garderV();vueVerif()}))),
     bloc(proud?"Équipe A":"Les 3 combattants",V.l[0]?"Touche un perso pour le changer. Touche les cases dessous pour ses équipements.":"Touche une case pour choisir.",el("div","rang",[0,1,2].map(cas))),
     bloc(proud?"Équipe B":"Le banc",trois&&!plein?"Tu peux laisser vide : je le trouve pour toi.":"",el("div","rang",[3,4,5].map(cas))),
     el("div","barre gros",clic(el("button","plein","Analyser"),()=>{if(!trois)return ouvrir(el("h2","","Il manque des persos"),el("p","gris","Mets d'abord les 3 "+(proud?"persos de l'équipe A":"combattants")+"."));aller2(plein?"analyse":"banc")}),trois&&clic(el("button","vide2","Trouver "+bancB),()=>aller2("banc"))),
@@ -502,6 +503,7 @@ function vueVerif(){
     fait&&!proud&&el("div","barre",clic(el("button","vide2","Compter dans la méta"),()=>{const n=ajouterTeams([V.l.map(x=>[x.code,x.e,x.z])]);ouvrir(el("h2","",n?"Team ajoutée":"Déjà comptée"),el("p","gris","La page Méta compte "+releve().length+" teams."))})));
 }
 function lireTeam(){
+  if(WEB)return Web.demander("team");
   ouvrir(el("h2","","Lire une team"),el("p","gris","La bulle regarde seulement. Elle ne touche à rien."),el("div","etapes",[["1. Affiche la bulle","Accepte, et choisis « tout l'écran »."],["2. Ouvre le profil du joueur","Il faut voir « Équipe actuelle » avec ses 6 persos."],["3. Touche la bulle","Attends 2 secondes, puis retouche-la."],["4. Touche « Voir la team »","Les 3 persos du haut sont comptés comme combattants."]].map(([a,b])=>el("p","",el("b","",a),b))),
     el("div","actions",clic(el("button","plein","Afficher la bulle"),()=>{$("fiche").close();Android.bulle()})));
 }
@@ -515,7 +517,7 @@ function copierListe(){
 /** Sauvegarde : un texte que le joueur garde ou il veut (message, note). Rien ne part sur Internet. */
 function sauvegarder(){
   const t="TEAMPVP-SAUVEGARDE "+JSON.stringify({format:2,le:new Date().toLocaleDateString("fr-FR"),moi:MOI,releve:RELEVE});
-  const direct=typeof Android.partager==="function";if(direct)Android.partager(t);else Android.copier(t);
+  const direct=WEB?!!navigator.share:typeof Android.partager==="function";if(WEB)Web.partager(t);else if(direct)Android.partager(t);else Android.copier(t);
   ouvrir(el("h2","",direct?"Choisis où la garder":"C'est copié !"),el("p","",direct?"Envoie-la à toi-même : un message, une note ou un mail.":"Colle le texte dans une note ou un message."),el("p","gris",Object.keys(MOI.persos).length+" persos et "+MOI.sac.length+" équipements. Pour la remettre : copie tout le texte, puis touche « Restaurer »."));
 }
 function restaurer(){
@@ -578,7 +580,7 @@ function copierDansLeJeu(autre){
 function fiche(p){
   ouvrir(el("div","tete",face(p),el("div","",el("h2","",p.nom),etoiles(p.etoiles),el("div","sorte",sorte(p)),p.niveau?puce("Niveau "+p.niveau):null)),
     el("h3","","Son boost pour la team"),el("p","boost",propre(p.z)||"Pas lu."),
-    p.combat?[el("h3","","Ses équipements (ceux que tu as)"),p.equip.length?p.equip.map(e=>el("div","tete",objet(e,"s"),el("div","",el("b","",e.nom),el("div","",pierres(e.p),e.gain!==undefined&&puce("Force +"+e.gain+" %","ok"),conseilP(e.p),e.reco?puce("Recommandé par le jeu","o"):e.site&&puce("Conseillé par un site japonais","o"),accord(e))))):el("p","gris",MOBILE&&!MOI.sac.length?"Je ne connais pas encore tes équipements. Lis leur liste avec la bulle.":"Tu n'as aucun équipement pour lui.")]:el("p","gris","Il aide "+p.aide.length+" combattant"+(p.aide.length>1?"s":"")+" sur 3."),
+    p.combat?[el("h3","","Ses équipements (ceux que tu as)"),p.equip.length?p.equip.map(e=>el("div","tete",objet(e,"s"),el("div","",el("b","",e.nom),el("div","",pierres(e.p),e.gain!==undefined&&puce("Force +"+e.gain+" %","ok"),conseilP(e.p),e.reco?puce("Recommandé par le jeu","o"):e.site&&puce("Conseillé par un site japonais","o"),accord(e))))):el("p","gris",MOBILE&&!MOI.sac.length?"Je ne connais pas encore tes équipements. Lis leur liste.":"Tu n'as aucun équipement pour lui.")]:el("p","gris","Il aide "+p.aide.length+" combattant"+(p.aide.length>1?"s":"")+" sur 3."),
     MOBILE&&el("div","actions",clic(el("button","vide2","Ne plus le mettre dans mes teams"),()=>eviter(p.code,true))));
   $("fiche").querySelectorAll("h3").forEach(h=>h.style.marginTop="18px");$("fiche").querySelectorAll(".tete+.tete").forEach(h=>h.style.marginTop="8px");
 }
@@ -594,7 +596,7 @@ function modifier(x){
 }
 
 // ---- donnees : le PC (serveur local) ou le telephone (tout dans l'appli)
-const BULLE=MOBILE&&typeof Android!=="undefined";
+const BULLE=MOBILE&&typeof Android!=="undefined",LIT=BULLE||WEB,LIRE=WEB?"Lire ma vidéo":"Lire mon écran";
 const lireCompte=()=>{try{return JSON.parse(memo.lire("compte"))}catch{return null}};
 let MOI=MOBILE?(lireCompte()||{persos:{},sac:[]}):null;
 /* Avant la 4.1, la bulle confondait les equipements normaux et eveilles, et gardait les recommandes sans savoir pour quel perso : on repart d'un sac vide. */
@@ -621,6 +623,7 @@ $("fichier").onchange=async e=>{
 
 // ---- la bulle : elle lit l'ecran du jeu (seulement dans l'APK)
 function lireEcran(){
+  if(WEB)return Web.demander("compte");
   ouvrir(el("h2","","Lire mon écran"),el("p","gris","Une bulle se pose sur le jeu. Elle regarde seulement : elle ne touche à rien."),
     el("div","etapes",[["1. Accepte","Android demande 2 autorisations. Choisis « tout l'écran »."],["2. Ouvre le jeu","Va dans Équipe, puis touche un perso de ta team : la liste de tous tes persos s'affiche."],["3. Touche la bulle","Elle devient verte. Fais défiler ta liste doucement, jusqu'en bas."],["4. Retouche la bulle","Choisis « Voir ma team ». Pour tes équipements, fais pareil sur leur liste."]].map(([a,b])=>el("p","",el("b","",a),b))),
     el("div","actions",clic(el("button","plein","Afficher la bulle"),()=>{$("fiche").close();Android.bulle()})));
@@ -632,7 +635,7 @@ function verifierSac(l){
   return [el("h3","sous","Équipements lus"),el("p","gris","Une erreur ? Touche-le pour l'enlever."),g];
 }
 /** Sac lu avant la 4.2 : sans les pierres. */
-const sansPierres=()=>{if(!BULLE||!MOI.sac.length||MOI.sac.some(s=>s.p))return null;return el("div","carte manque",el("h3","","Relis tes équipements"),el("p","","La bulle lit maintenant les pastilles. Je choisirai ton meilleur exemplaire de chaque équipement."),legende(),clic(el("button","plein","Lire mon écran"),lireEcran))};
+const sansPierres=()=>{if(!LIT||!MOI.sac.length||MOI.sac.some(s=>s.p))return null;return el("div","carte manque",el("h3","","Relis tes équipements"),el("p","","La bulle lit maintenant les pastilles. Je choisirai ton meilleur exemplaire de chaque équipement."),legende(),clic(el("button","plein",LIRE),lireEcran))};
 /** Appele par l'application quand la bulle a fini. l = {persos:{code:[etoiles,zenkai]},equips:{image:nombre}} */
 window.lecture=async l=>{
   const ts=(l.teams||[]).filter(t=>t.length===6);
@@ -646,7 +649,7 @@ window.lecture=async l=>{
   const recs=Object.entries(l.recos||{}).filter(([c])=>Moteur.connu(c)).map(([c,v])=>[c,v.map(i=>Moteur.nomImage(i)).filter(Boolean)]).filter(([c,v])=>v.length>2&&v.every(k=>Moteur.porte(c,k)));
   const possedes={...(MOI.source==="ecran"?MOI.persos:{}),...l.persos};let sansNom=0;
   for(const v of l.inconnus||[]){const c=Moteur.quiPorte(v,possedes);if(!c){sansNom++;continue}if(!recs.some(x=>x[0]===c))recs.push([c,v.map(i=>Moteur.nomImage(i)).filter(Boolean)])}
-  if(!np.length&&!ks.length&&!recs.length&&!sansNom)return ouvrir(el("h2","","Je n'ai rien reconnu"),el("p","gris","Ouvre la liste de tes persos dans le jeu (4 par ligne), touche la bulle, puis fais défiler doucement."));
+  if(!np.length&&!ks.length&&!recs.length&&!sansNom)return ouvrir(el("h2","","Je n'ai rien reconnu"),el("p","gris",WEB?"Filme la liste de tes persos dans le jeu (4 par ligne), et fais défiler doucement.":"Ouvre la liste de tes persos dans le jeu (4 par ligne), touche la bulle, puis fais défiler doucement."));
   if(MOI.source!=="ecran")MOI={compte:"Mon téléphone",source:"ecran",persos:{},sac:[]};     // on ne melange pas avec un autre compte
   const avant=JSON.parse(JSON.stringify(MOI.persos));
   for(const c of np){const [e,z]=l.persos[c],a=MOI.persos[c]||[0,0,0];MOI.persos[c]=[e<0?a[0]:e,z<0?a[1]||1:z,a[2]||0]}

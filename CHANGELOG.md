@@ -1,5 +1,11 @@
 # Ce qui a changé
 
+## Version iPhone (26/12/2026)
+
+- Team PvP marche dans Safari et s'installe sur l'écran d'accueil.
+- Elle lit une vidéo de l'écran : persos, étoiles, Zenkai, équipements et pastilles.
+- Pas encore testée sur un vrai iPhone.
+
 ## 4.6 — 26/12/2026
 - « Méta » classe les teams les plus fortes et montre la plus proche de tes persos.
 - Les étoiles comptent plus : un perso à 1 ou 2 étoiles n'est plus choisi si tu as mieux.
