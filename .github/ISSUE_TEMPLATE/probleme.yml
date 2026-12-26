@@ -1,0 +1,21 @@
+name: Un problème ou une idée
+description: Dis ce qui ne va pas, ou ce que tu voudrais
+body:
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Que se passe-t-il ?
+      description: Quelques mots suffisent. Tu peux glisser une capture d'écran ici (cache ton pseudo si tu veux).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'appli
+      description: Elle est écrite en haut, à côté de « Team PvP ».
+      placeholder: v4.6
+  - type: input
+    id: telephone
+    attributes:
+      label: Ton téléphone
+      placeholder: Samsung Galaxy A54

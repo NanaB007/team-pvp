@@ -1,0 +1,10 @@
+# La cle de signature ne doit JAMAIS aller sur GitHub
+*.jks
+*.keystore
+cle.txt
+# Fichiers fabriques
+appli/sortie/
+appli/assets/index.html
+__pycache__/
+# Comptes de jeu
+export*.json
