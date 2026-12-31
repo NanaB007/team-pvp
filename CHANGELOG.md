@@ -14,6 +14,7 @@
 **La méta**
 - Nouveau Top 20 officiel (24/12), classement japonais (30/12), bonus de saison (31/12).
 - 9 teams du haut du classement du 31/12.
+- La page « Méta » classe les teams selon la force calculée. En tête : Goku SS4 DAIMA avec le duo Goku & Vegeta SS4 et Goku SS2.
 - Nouveau perso : Goku Super Saiyan 3 bleu, gratuit dans un événement jusqu'au 27/01/2027.
 
 **La lecture de l'écran**

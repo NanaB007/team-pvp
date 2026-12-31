@@ -1,11 +1,25 @@
 {
  "maj": "2026-12-31",
- "note": "Ordre : 5 teams du haut du classement (31/12), puis des teams à thème de sites spécialisés (09 au 25/12/2026).",
+ "note": "Ordre : la force calculée par l'appli. Les 5 premiers trios viennent du haut du classement (31/12), les autres de sites spécialisés (09 au 25/12/2026).",
  "sources": [
   "https://gameranbu.jp/dblegends/4982766ac21def444892",
   "https://gameranbu.jp/dblegends/6e5c5772143f68097b6b"
  ],
  "teams": [
+  {
+   "nom": "Goku SS4 DAIMA + duo Goku & Vegeta SS4 (banc amélioré)",
+   "trio": [
+    "DBL102-04U",
+    "DBL101-01L",
+    "DBL102-01L"
+   ],
+   "banc": [
+    "DBL67-02S",
+    "DBL34-01S",
+    "DBL17-05S"
+   ],
+   "conseil": "Le trio d'un joueur du haut du classement. L'appli a amélioré son banc. Garde Goku et Vegeta pour la fin : leur fusion rend toute la vie."
+  },
   {
    "nom": "Saiyan : banc de soutien",
    "trio": [
@@ -49,20 +63,6 @@
    "conseil": "La plus forte sans lui : 2e meilleur score relevé le 31/12. Le banc ne sert qu'aux boosts."
   },
   {
-   "nom": "Goku SS4, Goku SS2 et la fusion",
-   "trio": [
-    "DBL102-04U",
-    "DBL102-01L",
-    "DBL101-01L"
-   ],
-   "banc": [
-    "DBL39-03S",
-    "DBL67-02S",
-    "DBL81-02S"
-   ],
-   "conseil": "Goku et Vegeta SS4 à la fin : leur fusion rend toute la vie."
-  },
-  {
    "nom": "Famille Goku",
    "trio": [
     "DBL102-04U",
@@ -75,62 +75,6 @@
     "DBL06-11S"
    ],
    "conseil": "3 Goku devant. Yamcha au banc booste les 3 combattants."
-  },
-  {
-   "nom": "Saga Boo",
-   "trio": [
-    "DBL102-01L",
-    "DBL102-02L",
-    "DBL71-01S"
-   ],
-   "banc": [
-    "DBL102-03S",
-    "DBL34-01S",
-    "DBL01-04S"
-   ],
-   "conseil": "Vegeta bloque les changements de perso, Goku finit. Le banc ne sert qu'aux boosts."
-  },
-  {
-   "nom": "Saga des films",
-   "trio": [
-    "DBL101-02U",
-    "DBL95-02L",
-    "DBL99-01L"
-   ],
-   "banc": [
-    "DBL36-01S",
-    "DBL98-03U",
-    "DBL95-01U"
-   ],
-   "conseil": "Gohan et Piccolo devant : ils encaissent. Broly frappe quand l'adversaire a changé de perso."
-  },
-  {
-   "nom": "GT",
-   "trio": [
-    "DBL101-01L",
-    "DBL100-02L",
-    "DBL90-03U"
-   ],
-   "banc": [
-    "DBL67-01S",
-    "DBL35-01S",
-    "DBL34-01S"
-   ],
-   "conseil": "Garde Goku et Vegeta pour la fin : leur fusion rend toute la vie."
-  },
-  {
-   "nom": "Saiyan métis",
-   "trio": [
-    "DBL101-02U",
-    "DBL78-05U",
-    "DBL36-01S"
-   ],
-   "banc": [
-    "DBL96-02L",
-    "DBL68-03U",
-    "DBL52-02S"
-   ],
-   "conseil": "Beaucoup de Gohan : Zenkai 7 sur Gohan enfant aide toute la team."
   },
   {
    "nom": "DAIMA",
@@ -147,6 +91,20 @@
    "conseil": "La team du nouveau Goku. Elle marche mieux si tu as au moins 3 persos DAIMA."
   },
   {
+   "nom": "Saga des films",
+   "trio": [
+    "DBL101-02U",
+    "DBL95-02L",
+    "DBL99-01L"
+   ],
+   "banc": [
+    "DBL36-01S",
+    "DBL98-03U",
+    "DBL95-01U"
+   ],
+   "conseil": "Gohan et Piccolo devant : ils encaissent. Broly frappe quand l'adversaire a changé de perso."
+  },
+  {
    "nom": "Saiyan",
    "trio": [
     "DBL101-01L",
@@ -159,6 +117,48 @@
     "DBL100-01L"
    ],
    "conseil": "Tous les persos du banc savent aussi se battre : choisis selon l'adversaire."
+  },
+  {
+   "nom": "GT",
+   "trio": [
+    "DBL101-01L",
+    "DBL100-02L",
+    "DBL90-03U"
+   ],
+   "banc": [
+    "DBL67-01S",
+    "DBL35-01S",
+    "DBL34-01S"
+   ],
+   "conseil": "Garde Goku et Vegeta pour la fin : leur fusion rend toute la vie."
+  },
+  {
+   "nom": "Saga Boo",
+   "trio": [
+    "DBL102-01L",
+    "DBL102-02L",
+    "DBL71-01S"
+   ],
+   "banc": [
+    "DBL102-03S",
+    "DBL34-01S",
+    "DBL01-04S"
+   ],
+   "conseil": "Vegeta bloque les changements de perso, Goku finit. Le banc ne sert qu'aux boosts."
+  },
+  {
+   "nom": "Saiyan métis",
+   "trio": [
+    "DBL101-02U",
+    "DBL78-05U",
+    "DBL36-01S"
+   ],
+   "banc": [
+    "DBL96-02L",
+    "DBL68-03U",
+    "DBL52-02S"
+   ],
+   "conseil": "Beaucoup de Gohan : Zenkai 7 sur Gohan enfant aide toute la team."
   },
   {
    "nom": "Ennemi puissant",
