@@ -19,12 +19,22 @@ Android accepte une mise à jour seulement si elle a **la même clé** que l'anc
 
 ## Changer la méta
 
-1. Modifie `donnees/meta_pvp.json` (classement des persos) ou `donnees/equipes_meta.json` (teams).
-2. Lance `python3 donnees/appliquer.py 26/12/2026`.
+1. Mets les nouveaux classements dans `donnees/force.py`, et les teams dans `donnees/equipes_meta.json`.
+2. Lance `python3 donnees/force.py`, puis `python3 donnees/appliquer.py 31/12/2026`.
 3. Refabrique l'APK.
+
+## Envoyer une mise à jour à ceux qui ont l'appli
+
+À partir de la 4.7, l'appli Android lit `telecharger/maj.json` à chaque lancement.
+
+- Nouvelle méta seulement : `python3 donnees/publier.py`, puis envoie sur GitHub.
+- Nouvelle version aussi : `python3 donnees/publier.py --apk 36 4.8 https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.8.apk "Une nouveauté"`.
+
+Le script compare avec les données de la 4.7. Il les prend dans l'étiquette git `v4.7`.
 
 ## Sortir une version
 
 1. Dans `appli/AndroidManifest.xml`, augmente `versionCode` et `versionName`.
 2. Dans `appli/interface.html`, change le texte de `quoiDeNeuf()`.
 3. Refabrique, teste sur un téléphone, puis complète `CHANGELOG.md`.
+4. Relance `python3 iphone/fabriquer.py` pour l'iPhone, et `python3 donnees/publier.py` pour la mise à jour.

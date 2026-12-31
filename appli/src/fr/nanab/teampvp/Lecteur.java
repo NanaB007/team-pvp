@@ -121,31 +121,45 @@ final class Lecteur {
         if (h >= 18 && h <= 34 && s > 90 && v > 150) return 1;
         if ((h <= 9 || h >= 168) && s > 45 && v > 130) return 2;
         if (h >= 36 && h <= 135 && s > 20 && v > 150) return s < 45 && v < 235 ? 4 : 3;       // 4 : gris ET arc-en-ciel
+        if (h > 135 && h < 168 && s > 45 && v > 130) return 5;                                 // 5 : arc-en-ciel, du violet au rose
         return s < 45 && v < 235 ? 0 : -1;
     }
 
     /** {nombre d'etoiles, nettete x 1000} si une rangee de 7 etoiles commence vers (x0, y0), sinon null. */
+    /** Un vrai arc-en-ciel change de teinte d'une etoile a l'autre ; un vetement vert ou violet, non. */
+    private static boolean arcEnCiel(int[] img, int x, int y) {
+        int vus = 0;
+        for (int k = 0; k < 7; k++) {
+            int o = y * LARGE + x + (int) Math.rint(PAS * k), r = 0, g = 0, b = 0;
+            for (int j = 0; j < 9; j++) for (int i = 0; i < 9; i++) { int c = img[o + j * LARGE + i]; r += c >> 16 & 255; g += c >> 8 & 255; b += c & 255; }
+            int v = Math.max(r, Math.max(g, b)), d = v - Math.min(r, Math.min(g, b)); if (d * 12 <= v) continue;
+            double h = v == r ? 30.0 * (g - b) / d : v == g ? 60 + 30.0 * (b - r) / d : 120 + 30.0 * (r - g) / d; if (h < 0) h += 180;
+            vus |= 1 << (int) (h / 30);
+        }
+        return Integer.bitCount(vus) >= 3;
+    }
     private static int[] etoiles(int[] img, int haut, int x0, int y0, int marge, boolean vides) {
         int L = 150 + 2 * marge, H = 9 + 2 * marge, gx = x0 - 5 - marge, gy = y0 - 4 - marge;
         if (gy < 0 || gy + H >= haut || gx < 0 || gx + L >= LARGE) return null;
-        int[][] cum = new int[4][(L + 1) * (H + 1)];
-        for (int y = 0; y < H; y++) { int[] r = new int[4];
+        int[][] cum = new int[5][(L + 1) * (H + 1)];
+        for (int y = 0; y < H; y++) { int[] r = new int[5];
             for (int x = 0; x < L; x++) {
                 int k = classe(img[(gy + y) * LARGE + gx + x]);
-                if (k == 4) { r[0]++; r[3]++; } else if (k >= 0) r[k]++;
-                for (int c = 0; c < 4; c++) cum[c][(y + 1) * (L + 1) + x + 1] = cum[c][y * (L + 1) + x + 1] + r[c];
+                if (k == 4) { r[0]++; r[3]++; } else if (k == 5) r[4]++; else if (k >= 0) r[k]++;
+                for (int c = 0; c < 5; c++) cum[c][(y + 1) * (L + 1) + x + 1] = cum[c][y * (L + 1) + x + 1] + r[c];
             } }
         int[] mieux = null; int[] etat = new int[7];
         for (int dy = -marge; dy <= marge; dy += 2) for (int dx = -marge; dx <= marge; dx += 2) {
             int net = 0, arc = 0, zero = 0; boolean vide = false;
             for (int k = 0; k < 7; k++) {
-                int x = (int) Math.rint(PAS * k + dx) + marge + 1, y = marge + dy, e = 0, m = -1;
-                for (int c = 0; c < 4; c++) { int[] t = cum[c]; int a = L + 1, n = t[(y + 9) * a + x + 9] - t[y * a + x + 9] - t[(y + 9) * a + x] + t[y * a + x]; if (n > m) { m = n; e = c; } }
+                int x = (int) Math.rint(PAS * k + dx) + marge + 1, y = marge + dy, e = 0, m = -1, a = L + 1;
+                int[] u = cum[4]; int f = u[(y + 9) * a + x + 9] - u[y * a + x + 9] - u[(y + 9) * a + x] + u[y * a + x];
+                for (int c = 0; c < 4; c++) { int[] t = cum[c]; int n = t[(y + 9) * a + x + 9] - t[y * a + x + 9] - t[(y + 9) * a + x] + t[y * a + x] + (c == 3 ? f : 0); if (n > m) { m = n; e = c; } }
                 net += m; if (m * 10 <= 81 * 3) { vide = true; break; }
                 etat[k] = e; if (e == 3) arc++; if (e == 0) zero++;
             }
             if (vide) continue;
-            if (arc >= 5 && zero == 0) java.util.Arrays.fill(etat, 2); else if (arc > 0) continue;
+            if (arc >= 5 && zero == 0 && arcEnCiel(img, gx + marge + 1 + dx, gy + marge + dy)) java.util.Arrays.fill(etat, 2); else if (arc > 0) continue;
             int s = etat[0]; boolean ok = true;
             for (int k = 1; k < 7; k++) { s += etat[k]; ok &= etat[k] <= etat[k - 1]; }
             if (ok && (vides || s > 0) && (mieux == null || net > mieux[1])) mieux = new int[]{s, net, x0 + dx, y0 + dy};
@@ -225,20 +239,21 @@ final class Lecteur {
             if (v > 150 && v == r && g >= b && d * 255 > 60 * v && d * 255 < 190 * v) { double h = 30.0 * (g - b) / d; if (h >= 18 && h <= 32) or++; }
         }
         if (or < n * 0.3) return 0;
-        float mx = 0; int rang = -1;
+        float mx = 0, autre = 0; int rang = -1;
         for (int k = 0; k < badges.size(); k++) {
-            int[] m = badges.get(k); int l = m[1], h = m[2];
-            for (int y = y0 - 36; y + h <= y0 - 2; y++) for (int x = Math.max(x0 - 80, 0); x + l <= x0 - 38; x++) {
+            int[] m = badges.get(k); int l = m[1], h = m[2]; float top = 0;
+            for (int y = y0 - 36; y <= y0 - 29; y++) for (int x = Math.max(x0 - 80, 0); x <= x0 - 72; x++) {      // le badge est toujours la, a quelques pixels pres
                 double si = 0, sm = 0, ii = 0, mm = 0, im = 0;
                 for (int j = 0; j < h; j++) for (int i = 0; i < l; i++) {
                     int c = img[(y + j) * LARGE + x + i]; double a = (0.299 * (c >> 16 & 255) + 0.587 * (c >> 8 & 255) + 0.114 * (c & 255)), e = m[3 + j * l + i];
                     si += a; sm += e; ii += a * a; mm += e * e; im += a * e;
                 }
                 double q = l * h, t = (ii - si * si / q) * (mm - sm * sm / q); float s = t <= 0 ? 0 : (float) ((im - si * sm / q) / Math.sqrt(t));
-                if (s > mx) { mx = s; rang = m[0]; }
+                if (s > top) top = s;
             }
+            if (top > mx) { autre = mx; mx = top; rang = m[0]; } else if (top > autre) autre = top;
         }
-        return mx > 0.85 ? rang : -1;
+        return mx > 0.85 || mx > 0.7 && mx - autre > 0.15 ? rang : -1;      // un reflet passe parfois sur le badge : il reste loin devant les autres
     }
 
     private final List<int[]> badges = new ArrayList<>();

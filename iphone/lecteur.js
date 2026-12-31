@@ -62,7 +62,7 @@ function comparer(b,g,x,y){
 }
 const teinte=(r,g,b,v,d)=>{const h=v===r?30*(g-b)/d:v===g?60+30*(b-r)/d:120+30*(r-g)/d;return h<0?h+180:h};
 
-// ---- etoiles : 0 grise, 1 jaune, 2 rouge, 3 arc-en-ciel, 4 grise ou arc-en-ciel, -1 autre
+// ---- etoiles : 0 grise, 1 jaune, 2 rouge, 3 arc-en-ciel (vert a bleu), 4 grise ou arc-en-ciel, 5 arc-en-ciel (violet a rose), -1 autre
 function classe(c){
   const r=c>>16&255,g=c>>8&255,b=c&255,v=Math.max(r,g,b),d=v-Math.min(r,g,b);if(v<=90)return -1;
   const s=R(255*d/v);if(s<45&&v<235&&(s<=20||v<=150))return 0;
@@ -70,20 +70,28 @@ function classe(c){
   if(h>=18&&h<=34&&s>90&&v>150)return 1;
   if((h<=9||h>=168)&&s>45&&v>130)return 2;
   if(h>=36&&h<=135&&s>20&&v>150)return s<45&&v<235?4:3;
+  if(h>135&&h<168&&s>45&&v>130)return 5;
   return s<45&&v<235?0:-1;
+}
+/** Un vrai arc-en-ciel change de teinte d'une etoile a l'autre ; un vetement vert ou violet, non. */
+function arcEnCiel(img,x,y){
+  let vus=0;
+  for(let k=0;k<7;k++){const o=y*LARGE+x+R(PAS*k);let r=0,g=0,b=0;for(let j=0;j<9;j++)for(let i=0;i<9;i++){const c=img[o+j*LARGE+i];r+=c>>16&255;g+=c>>8&255;b+=c&255}
+    const v=Math.max(r,g,b),d=v-Math.min(r,g,b);if(d*12>v)vus|=1<<(teinte(r,g,b,v,d)/30|0)}
+  let n=0;for(;vus;vus&=vus-1)n++;return n>=3;
 }
 function etoiles(img,haut,x0,y0,marge,vides){
   const L=150+2*marge,H=9+2*marge,gx=x0-5-marge,gy=y0-4-marge,a=L+1;
   if(gy<0||gy+H>=haut||gx<0||gx+L>=LARGE)return null;
-  const cum=[0,1,2,3].map(()=>new Int32Array(a*(H+1)));
-  for(let y=0;y<H;y++){const r=[0,0,0,0];for(let x=0;x<L;x++){const k=classe(img[(gy+y)*LARGE+gx+x]);if(k===4){r[0]++;r[3]++}else if(k>=0)r[k]++;for(let c=0;c<4;c++)cum[c][(y+1)*a+x+1]=cum[c][y*a+x+1]+r[c]}}
+  const cum=[0,1,2,3,4].map(()=>new Int32Array(a*(H+1)));
+  for(let y=0;y<H;y++){const r=[0,0,0,0,0];for(let x=0;x<L;x++){const k=classe(img[(gy+y)*LARGE+gx+x]);if(k===4){r[0]++;r[3]++}else if(k===5)r[4]++;else if(k>=0)r[k]++;for(let c=0;c<5;c++)cum[c][(y+1)*a+x+1]=cum[c][y*a+x+1]+r[c]}}
   let mieux=null;const etat=[0,0,0,0,0,0,0];
   for(let dy=-marge;dy<=marge;dy+=2)for(let dx=-marge;dx<=marge;dx+=2){
     let net=0,arc=0,zero=0,vide=false;
-    for(let k=0;k<7;k++){const x=R(PAS*k+dx)+marge+1,y=marge+dy;let e=0,m=-1;
-      for(let c=0;c<4;c++){const t=cum[c],n=t[(y+9)*a+x+9]-t[y*a+x+9]-t[(y+9)*a+x]+t[y*a+x];if(n>m){m=n;e=c}}
+    for(let k=0;k<7;k++){const x=R(PAS*k+dx)+marge+1,y=marge+dy,nb=c=>{const t=cum[c];return t[(y+9)*a+x+9]-t[y*a+x+9]-t[(y+9)*a+x]+t[y*a+x]},v=nb(4);let e=0,m=-1;
+      for(let c=0;c<4;c++){const n=nb(c)+(c===3?v:0);if(n>m){m=n;e=c}}
       net+=m;if(m*10<=243){vide=true;break}etat[k]=e;if(e===3)arc++;if(e===0)zero++}
-    if(vide)continue;if(arc>=5&&zero===0)etat.fill(2);else if(arc>0)continue;
+    if(vide)continue;if(arc>=5&&zero===0&&arcEnCiel(img,gx+marge+1+dx,gy+marge+dy))etat.fill(2);else if(arc>0)continue;
     let s=etat[0],ok=true;for(let k=1;k<7;k++){s+=etat[k];ok=ok&&etat[k]<=etat[k-1]}
     if(ok&&(vides||s>0)&&(!mieux||net>mieux[1]))mieux=[s,net,x0+dx,y0+dy];
   }
@@ -121,12 +129,13 @@ function zenkai(img,x0,y0){
   let or=0,n=0;
   for(let y=Math.max(y0-30,0);y<y0-8;y++)for(let x=Math.max(x0-75,0);x<x0-40;x++,n++){const c=img[y*LARGE+x],r=c>>16&255,g=c>>8&255,b=c&255,v=Math.max(r,g,b),d=v-Math.min(r,g,b);
     if(v>150&&v===r&&g>=b&&d*255>60*v&&d*255<190*v){const h=30*(g-b)/d;if(h>=18&&h<=32)or++}}
-  if(or<n*.3)return 0;let mx=0,rang=-1;
-  for(const m of badges){const l=m.l,h=m.h;for(let y=y0-36;y+h<=y0-2;y++)for(let x=Math.max(x0-80,0);x+l<=x0-38;x++){
+  if(or<n*.3)return 0;let mx=0,rang=-1,autre=0;
+  for(const m of badges){const l=m.l,h=m.h;let top=0;for(let y=y0-36;y<=y0-29;y++)for(let x=Math.max(x0-80,0);x<=x0-72;x++){      // le badge est toujours la, a quelques pixels pres
     let si=0,sm=0,ii=0,mm=0,im=0;
     for(let j=0;j<h;j++)for(let i=0;i<l;i++){const c=img[(y+j)*LARGE+x+i],a=.299*(c>>16&255)+.587*(c>>8&255)+.114*(c&255),e=m.v[j*l+i];si+=a;sm+=e;ii+=a*a;mm+=e*e;im+=a*e}
-    const q=l*h,t=(ii-si*si/q)*(mm-sm*sm/q),s=t<=0?0:(im-si*sm/q)/Math.sqrt(t);if(s>mx){mx=s;rang=m.rang}}}
-  return mx>.85?rang:-1;
+    const q=l*h,t=(ii-si*si/q)*(mm-sm*sm/q),s=t<=0?0:(im-si*sm/q)/Math.sqrt(t);if(s>top)top=s}
+    if(top>mx){autre=mx;mx=top;rang=m.rang}else if(top>autre)autre=top}
+  return mx>.85||mx>.7&&mx-autre>.15?rang:-1;      // un reflet passe parfois sur le badge : il reste loin devant les autres
 }
 const loin=(a,b,e)=>Math.abs(mod(a-b+(e>>1),e)-(e>>1));
 function lignes(vus,ecart,de,a){

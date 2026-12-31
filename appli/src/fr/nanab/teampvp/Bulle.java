@@ -338,7 +338,7 @@ public class Bulle extends Service {
             BufferedReader r = new BufferedReader(new InputStreamReader(getAssets().open("lecture/couleurs.txt"), "UTF-8"));
             for (String s; (s = r.readLine()) != null; ) { int k = s.lastIndexOf(' '); if (k > 0) coul.put(s.substring(0, k), Integer.parseInt(s.substring(k + 1).trim())); }
             r.close();
-            for (int rang : new int[]{7, 4}) { Bitmap b = dessin("lecture/" + rang + ".png"); l.badge(rang, pixels(b), b.getWidth()); }
+            for (int rang : new int[]{7, 6, 5, 4, 3, 2, 1}) { Bitmap b = dessin("lecture/" + rang + ".png"); l.badge(rang, pixels(b), b.getWidth()); }
             final int total = getAssets().list("img/p").length + getAssets().list("img/e").length; int fait = 0;
             for (String d : new String[]{"p", "e"}) for (String f : getAssets().list("img/" + d)) {
                 if (fini) { l.fermer(); return; }

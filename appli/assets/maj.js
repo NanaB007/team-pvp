@@ -6,7 +6,7 @@ const MAJ=(()=>{
   const lire=k=>{try{return (A&&A.lire?A.lire(k):localStorage.getItem(k))||""}catch{return ""}};
   const garder=(k,v)=>{try{A&&A.garder?A.garder(k,v):localStorage.setItem(k,v)}catch{}};
   const objet=x=>x&&typeof x==="object"&&!Array.isArray(x),IMG=/^[A-Za-z0-9+/=]+$/,CODE=/^[A-Za-z0-9_.-]+$/;
-  const LIEN=/^https:\/\/github\.com\/NanaB007\/team-pvp-maj\/[\w./-]+$/;
+  const LIEN=/^https:\/\/github\.com\/NanaB007\/team-pvp\/[\w./-]+$/;
   function analyser(texte){
     let m;try{m=JSON.parse(texte)}catch{return null}
     if(!objet(m)||m.format!==1||!Number.isSafeInteger(m.version))return null;

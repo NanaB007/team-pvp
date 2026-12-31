@@ -6,12 +6,12 @@
 
 **Crée ta meilleure team PvP pour Dragon Ball Legends, avec les persos que tu as vraiment.**
 
-![Version](https://img.shields.io/badge/version-4.6-f0c95f?style=for-the-badge&labelColor=16181d)
+![Version](https://img.shields.io/badge/version-4.7-f0c95f?style=for-the-badge&labelColor=16181d)
 ![Android](https://img.shields.io/badge/Android-7_et_plus-30a46c?style=for-the-badge&labelColor=16181d&logo=android&logoColor=white)
 ![iPhone](https://img.shields.io/badge/iPhone-Safari-3b82f6?style=for-the-badge&labelColor=16181d&logo=safari&logoColor=white)
 ![Prix](https://img.shields.io/badge/gratuit-sans_pub-9b5de5?style=for-the-badge&labelColor=16181d)
 
-<a href="https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.6.apk"><img src="docs/images/bouton-android.png" width="330" alt="Android : télécharger l'appli"></a>
+<a href="https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.7.apk"><img src="docs/images/bouton-android.png" width="330" alt="Android : télécharger l'appli"></a>
 <a href="https://nanab007.github.io/team-pvp/iphone/"><img src="docs/images/bouton-iphone.png" width="330" alt="iPhone : ouvrir dans Safari"></a>
 
 [Guide Android](docs/INSTALLER.md) · [Guide iPhone](docs/IPHONE.md) · [Ce qui a changé](CHANGELOG.md) · [Signaler un problème](https://github.com/NanaB007/team-pvp/issues)
@@ -32,7 +32,7 @@ Créé par **[NanaB007](https://github.com/NanaB007)**
 
 | | 🤖 Android | 📱 iPhone |
 |:---:|---|---|
-| **1** | [Télécharge l'appli](https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.6.apk) et ouvre-la | [Ouvre la page](https://nanab007.github.io/team-pvp/iphone/) dans Safari |
+| **1** | [Télécharge l'appli](https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.7.apk) et ouvre-la | [Ouvre la page](https://nanab007.github.io/team-pvp/iphone/) dans Safari |
 | **2** | Accepte l'installation | **Partager**, puis **Sur l'écran d'accueil** |
 | **3** | Touche **Lire mon écran** | Touche **Lire ma vidéo** |
 | **Comment elle lit** | Une petite bulle se pose sur le jeu | Tu filmes ton écran, elle lit la vidéo |
@@ -59,7 +59,7 @@ Les teams les plus fortes du moment, et la plus proche de tes persos.
 
 ![Créer une team, fiche d'un perso, Vérifier, Persos](docs/images/galerie.png)
 
-- **Créer une team** : plusieurs teams au choix, en Normale ou en PROUD.
+- **Créer une team** : plusieurs teams au choix, en Normale ou en PROUD. Avec un **banc de soutien** (3 persos se battent, 3 boostent) ou des **persos jouables** (tu choisis tes 3 selon l'adversaire).
 - **Vérifier** : analyse n'importe quelle team et dit quoi améliorer.
 - **Persos** : ta collection, avec Sauvegarder et Restaurer.
 
@@ -77,23 +77,28 @@ Apple interdit les bulles posées sur un autre jeu. Alors tu filmes ton écran, 
 | Elle regarde | Pourquoi |
 |---|---|
 | Les boosts entre persos | C'est ce qui rend une team forte |
+| La façon de jouer | Banc de soutien ou persos jouables : les meilleurs joueurs font les deux |
 | La méta | Top 20 officiel, joueurs classés et sites spécialisés |
 | Les bonus de la saison | Ils changent à chaque saison |
 | Les étoiles et le Zenkai | Un perso à 1 ou 2 étoiles perd beaucoup |
 | Les couleurs | 3 couleurs différentes, c'est plus sûr |
 | Les équipements et leurs pastilles | Verte : faible. Dorée : fort. Rouge : maximum |
+| Les équipements exclusifs | 82 persos sont forts surtout avec le leur. L'appli te demande si tu l'as |
 
 ### Est-ce fiable ?
 
 Test : on cache un perso d'une vraie team. L'appli doit le remettre dans ses 10 premiers choix.
 
-| 22 vraies teams | Combattants | Banc |
+| 31 vraies teams | Combattants | Banc |
 |---|---|---|
-| 8 joueurs classés (22/12/2026) | 75 % | 75 % |
-| 4 joueurs classés (23/12/2026) | 8 sur 12 | 4 sur 12 |
-| 10 teams d'un site japonais | 70 % | 40 % |
+| 9 joueurs classés (31/12/2026) | 26 sur 27 | 22 sur 27 |
+| 4 joueurs classés (23/12/2026) | 10 sur 12 | 6 sur 12 |
+| 8 joueurs classés (22/12/2026) | 18 sur 24 | 21 sur 24 |
+| 10 teams d'un site japonais | 21 sur 30 | 7 sur 30 |
 
-Ces teams ont aussi servi à régler le calcul. En vrai, le résultat peut être un peu moins bon. **Le banc est le point faible.** Les pourcentages de force sont des estimations.
+Autre test : pour 6 des 9 joueurs du 31/12, un trio de leur team est dans les 2 premiers de l'appli, sur plus de 14 000 trios possibles.
+
+Les teams des deux premières lignes sont notées sans elles-mêmes. Mais elles ont aussi servi à régler le calcul : en vrai, le résultat peut être un peu moins bon. **Le point faible : le banc des teams à thème** (dernière ligne). Les pourcentages de force sont des estimations.
 
 ## Ce que l'appli ne fait pas
 
@@ -113,7 +118,7 @@ appli/         le code de l'appli
 iphone/        la version iPhone (page web)
 donnees/       la méta, facile à modifier
 docs/          les guides et les images
-telecharger/   l'APK
+telecharger/   l'APK, et maj.json (l'appli y cherche ses mises à jour)
 ```
 
 Pour fabriquer l'appli ou changer la méta : [docs/FABRIQUER.md](docs/FABRIQUER.md)

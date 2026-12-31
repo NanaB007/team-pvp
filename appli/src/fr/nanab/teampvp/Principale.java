@@ -17,7 +17,7 @@ import android.webkit.WebViewClient;
 /** Une seule page : l'interface et le calcul sont dans assets. Internet sert seulement a chercher les mises a jour : rien n'est envoye. */
 public class Principale extends Activity {
     private static final int FICHIER = 1, DESSUS = 2, ECRAN = 3;
-    private static final String MAJ = "https://raw.githubusercontent.com/NanaB007/team-pvp-maj/main/maj.json";
+    private static final String MAJ = "https://raw.githubusercontent.com/NanaB007/team-pvp/main/telecharger/maj.json";
     private boolean page, cherche;
     private WebView vue;
     private ValueCallback<Uri[]> attente;

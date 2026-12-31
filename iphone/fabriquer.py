@@ -17,7 +17,7 @@ PAR = 38; m = Image.new("RGB", (PAR * 64, -(-len(t) // PAR) * 64))
 for n, i in enumerate(t): m.paste(i, (n % PAR * 64, n // PAR * 64))
 m.save(os.path.join(ICI, "dessins.webp"), quality=94, method=4)
 badges = []
-for r in (7, 4):
+for r in (7, 6, 5, 4, 3, 2, 1):
     i = Image.open(os.path.join(A, "lecture", f"{r}.png")).convert("RGB")
     badges.append({"rang": r, "l": i.width, "h": i.height, "v": list(i.getchannel("B").tobytes())})
 json.dump({"l": l, "badges": badges}, open(os.path.join(ICI, "dessins.json"), "w"), separators=(",", ":"))

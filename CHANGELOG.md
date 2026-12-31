@@ -1,5 +1,27 @@
 # Ce qui a changé
 
+## 4.7 — 31/12/2026 (Android et iPhone)
+
+**De meilleures teams**
+- Deux façons de jouer : banc de soutien, ou persos jouables. « Créer une team » propose les deux.
+- 82 persos ont un équipement exclusif qui change tout. L'appli demande si tu l'as, et te dit lequel chercher.
+- Un remplaçant qui peut combattre reçoit aussi ses équipements.
+- 3 couleurs différentes comptent plus.
+- « Trouver le banc » cherche mieux.
+- Corrigé : la capacité Z III s'ouvre à 6 étoiles, pas à 5.
+- Corrigé : un équipement exclusif comptait deux fois.
+
+**La méta**
+- Nouveau Top 20 officiel (24/12), classement japonais (30/12), bonus de saison (31/12).
+- 9 teams du haut du classement du 31/12.
+- Nouveau perso : Goku Super Saiyan 3 bleu, gratuit dans un événement jusqu'au 27/01/2027.
+
+**La lecture de l'écran**
+- Tous les rangs Zenkai et les étoiles violettes.
+
+**Les mises à jour**
+- L'appli Android trouve maintenant les prochaines versions toute seule.
+
 ## Version iPhone (26/12/2026)
 
 - Team PvP marche dans Safari et s'installe sur l'écran d'accueil.

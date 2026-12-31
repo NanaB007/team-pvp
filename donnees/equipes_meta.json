@@ -1,23 +1,80 @@
 {
- "maj": "2026-12-25",
- "note": "Ordre : joueurs du haut du classement (23/12) et sites spécialisés (09 au 25/12/2026).",
+ "maj": "2026-12-31",
+ "note": "Ordre : 5 teams du haut du classement (31/12), puis des teams à thème de sites spécialisés (09 au 25/12/2026).",
  "sources": [
-  "https://gameranbu.jp/dblegends/4982766ac21def444892"
+  "https://gameranbu.jp/dblegends/4982766ac21def444892",
+  "https://gameranbu.jp/dblegends/6e5c5772143f68097b6b"
  ],
  "teams": [
   {
-   "nom": "DAIMA",
+   "nom": "Saiyan : banc de soutien",
    "trio": [
     "DBL102-04U",
-    "DBL81-04S",
-    "DBL78-01S"
+    "DBL102-02L",
+    "DBL102-01L"
    ],
    "banc": [
-    "DBL81-02S",
-    "DBL78-04S",
-    "DBL81-03S"
+    "DBL06-11S",
+    "DBL68-01S",
+    "DBL17-05S"
    ],
-   "conseil": "La team du nouveau Goku. Elle marche mieux si tu as au moins 3 persos DAIMA."
+   "conseil": "Le trio le plus vu en haut du classement. Le banc ne se bat pas : un soutien Zenkai par couleur de combattant."
+  },
+  {
+   "nom": "Saiyan : 6 persos jouables",
+   "trio": [
+    "DBL102-04U",
+    "DBL81-02S",
+    "DBL75-01S"
+   ],
+   "banc": [
+    "DBL102-02L",
+    "DBL102-01L",
+    "DBL101-01L"
+   ],
+   "conseil": "Les 6 savent se battre. Tu choisis les 3 selon les couleurs d'en face."
+  },
+  {
+   "nom": "Sans Goku SS4 violet",
+   "trio": [
+    "DBL102-01L",
+    "DBL101-01L",
+    "DBL75-01S"
+   ],
+   "banc": [
+    "DBL17-05S",
+    "DBL39-03S",
+    "DBL34-01S"
+   ],
+   "conseil": "La plus forte sans lui : 2e meilleur score relevé le 31/12. Le banc ne sert qu'aux boosts."
+  },
+  {
+   "nom": "Goku SS4, Goku SS2 et la fusion",
+   "trio": [
+    "DBL102-04U",
+    "DBL102-01L",
+    "DBL101-01L"
+   ],
+   "banc": [
+    "DBL39-03S",
+    "DBL67-02S",
+    "DBL81-02S"
+   ],
+   "conseil": "Goku et Vegeta SS4 à la fin : leur fusion rend toute la vie."
+  },
+  {
+   "nom": "Famille Goku",
+   "trio": [
+    "DBL102-04U",
+    "DBL75-01S",
+    "DBL102-01L"
+   ],
+   "banc": [
+    "DBL41-01S",
+    "DBL31-03S",
+    "DBL06-11S"
+   ],
+   "conseil": "3 Goku devant. Yamcha au banc booste les 3 combattants."
   },
   {
    "nom": "Saga Boo",
@@ -48,18 +105,18 @@
    "conseil": "Gohan et Piccolo devant : ils encaissent. Broly frappe quand l'adversaire a changé de perso."
   },
   {
-   "nom": "Famille Goku",
+   "nom": "GT",
    "trio": [
-    "DBL102-01L",
-    "DBL75-01S",
-    "DBL77-01S"
+    "DBL101-01L",
+    "DBL100-02L",
+    "DBL90-03U"
    ],
    "banc": [
-    "DBL22-01S",
-    "DBL66-01S",
-    "DBL43-04S"
+    "DBL67-01S",
+    "DBL35-01S",
+    "DBL34-01S"
    ],
-   "conseil": "Vue chez un joueur du haut du classement le 23/12. Le banc a des Zenkai 7."
+   "conseil": "Garde Goku et Vegeta pour la fin : leur fusion rend toute la vie."
   },
   {
    "nom": "Saiyan métis",
@@ -76,18 +133,18 @@
    "conseil": "Beaucoup de Gohan : Zenkai 7 sur Gohan enfant aide toute la team."
   },
   {
-   "nom": "GT",
+   "nom": "DAIMA",
    "trio": [
-    "DBL101-01L",
-    "DBL100-02L",
-    "DBL90-03U"
+    "DBL102-04U",
+    "DBL81-04S",
+    "DBL78-01S"
    ],
    "banc": [
-    "DBL67-01S",
-    "DBL35-01S",
-    "DBL34-01S"
+    "DBL81-02S",
+    "DBL78-04S",
+    "DBL81-03S"
    ],
-   "conseil": "Garde Goku et Vegeta pour la fin : leur fusion rend toute la vie."
+   "conseil": "La team du nouveau Goku. Elle marche mieux si tu as au moins 3 persos DAIMA."
   },
   {
    "nom": "Saiyan",
@@ -104,20 +161,6 @@
    "conseil": "Tous les persos du banc savent aussi se battre : choisis selon l'adversaire."
   },
   {
-   "nom": "Guerrier fusionné",
-   "trio": [
-    "DBL101-01L",
-    "DBL95-01U",
-    "DBL71-01S"
-   ],
-   "banc": [
-    "DBL71-02S",
-    "DBL77-03S",
-    "DBL65-03S"
-   ],
-   "conseil": "Trois frappeurs. Mets de la défense sur celui qui entre en premier."
-  },
-  {
    "nom": "Ennemi puissant",
    "trio": [
     "DBL98-03U",
@@ -130,6 +173,20 @@
     "DBL67-05S"
    ],
    "conseil": "Cooler en premier. C-17 entre contre ceux qui tirent beaucoup d'énergie."
+  },
+  {
+   "nom": "Guerrier fusionné",
+   "trio": [
+    "DBL101-01L",
+    "DBL95-01U",
+    "DBL71-01S"
+   ],
+   "banc": [
+    "DBL71-02S",
+    "DBL77-03S",
+    "DBL65-03S"
+   ],
+   "conseil": "Trois frappeurs. Mets de la défense sur celui qui entre en premier."
   },
   {
    "nom": "Futur",
@@ -161,52 +218,124 @@
   }
  ],
  "top": {
-  "date": "23/12/2026",
-  "joueurs": 12,
-  "note": "Les 4 premières : après la mise à jour du 23/12. Les 8 autres : la veille.",
+  "date": "31/12/2026",
+  "joueurs": 13,
+  "note": "9 teams du 31/12 et 4 du 23/12 : toutes de la saison en cours.",
   "persos": [
    [
     "DBL102-01L",
-    8
+    11
+   ],
+   [
+    "DBL102-04U",
+    10
+   ],
+   [
+    "DBL102-02L",
+    6
+   ],
+   [
+    "DBL81-02S",
+    6
    ],
    [
     "DBL75-01S",
     5
    ],
    [
-    "DBL101-02U",
-    5
-   ],
-   [
-    "DBL68-03U",
+    "DBL17-05S",
     5
    ],
    [
     "DBL101-01L",
-    5
+    4
    ],
    [
-    "DBL67-01S",
-    5
+    "DBL06-11S",
+    4
    ],
    [
-    "DBL100-02L",
+    "DBL68-01S",
     3
    ],
    [
-    "DBL81-02S",
-    2
-   ],
-   [
-    "DBL78-01S",
-    2
-   ],
-   [
-    "DBL102-04U",
+    "DBL39-03S",
     2
    ]
   ],
   "teams": [
+   [
+    "DBL102-04U",
+    "DBL75-01S",
+    "DBL102-02L",
+    "DBL81-04S",
+    "DBL102-01L",
+    "DBL81-02S"
+   ],
+   [
+    "DBL102-01L",
+    "DBL101-01L",
+    "DBL75-01S",
+    "DBL17-05S",
+    "DBL39-03S",
+    "DBL34-01S"
+   ],
+   [
+    "DBL102-04U",
+    "DBL102-02L",
+    "DBL102-01L",
+    "DBL68-01S",
+    "DBL17-05S",
+    "DBL06-12S"
+   ],
+   [
+    "DBL102-04U",
+    "DBL81-02S",
+    "DBL75-01S",
+    "DBL102-02L",
+    "DBL102-01L",
+    "DBL101-01L"
+   ],
+   [
+    "DBL102-04U",
+    "DBL101-01L",
+    "DBL81-02S",
+    "DBL71-02S",
+    "DBL102-01L",
+    "DBL102-02L"
+   ],
+   [
+    "DBL102-04U",
+    "DBL102-02L",
+    "DBL102-01L",
+    "DBL06-11S",
+    "DBL68-01S",
+    "DBL17-05S"
+   ],
+   [
+    "DBL102-04U",
+    "DBL99-01L",
+    "DBL102-01L",
+    "DBL17-05S",
+    "DBL06-11S",
+    "DBL66-01S"
+   ],
+   [
+    "DBL102-04U",
+    "DBL102-01L",
+    "DBL101-01L",
+    "DBL39-03S",
+    "DBL67-02S",
+    "DBL81-02S"
+   ],
+   [
+    "DBL102-04U",
+    "DBL75-01S",
+    "DBL102-01L",
+    "DBL41-01S",
+    "DBL31-03S",
+    "DBL06-11S"
+   ],
    [
     "DBL93-02L",
     "DBL81-02S",
@@ -238,73 +367,297 @@
     "DBL102-03S",
     "DBL68-01S",
     "DBL17-05S"
-   ],
-   [
-    "DBL102-01L",
-    "DBL101-02U",
-    "DBL68-03U",
-    "DBL50-01S",
-    "DBL10-02S",
-    "DBL39-03S"
-   ],
-   [
-    "DBL102-01L",
-    "DBL66-01S",
-    "DBL75-01S",
-    "DBL101-02U",
-    "DBL36-01S",
-    "DBL68-03U"
-   ],
-   [
-    "DBL42-01U",
-    "DBL101-01L",
-    "DBL100-02L",
-    "DBL67-01S",
-    "DBL67-04S",
-    "DBL67-05S"
-   ],
-   [
-    "DBL101-02U",
-    "DBL101-01L",
-    "DBL67-01S",
-    "DBL75-01S",
-    "DBL68-03U",
-    "DBL102-01L"
-   ],
-   [
-    "DBL100-02L",
-    "DBL75-01S",
-    "DBL102-01L",
-    "DBL101-01L",
-    "DBL67-01S",
-    "DBL67-02S"
-   ],
-   [
-    "DBL101-02U",
-    "DBL102-01L",
-    "DBL68-03U",
-    "DBL67-01S",
-    "DBL101-01L",
-    "DBL75-01S"
-   ],
-   [
-    "DBL68-03U",
-    "DBL101-02U",
-    "DBL36-01S",
-    "DBL20-05S",
-    "DBL07-07S",
-    "DBL27-05S"
-   ],
-   [
-    "DBL42-01U",
-    "DBL67-01S",
-    "DBL100-02L",
-    "DBL102-02L",
-    "DBL101-01L",
-    "DBL102-01L"
    ]
   ],
   "releve": [
+   [
+    [
+     "DBL102-04U",
+     8,
+     0
+    ],
+    [
+     "DBL75-01S",
+     3,
+     0
+    ],
+    [
+     "DBL102-02L",
+     5,
+     0
+    ],
+    [
+     "DBL81-04S",
+     6,
+     0
+    ],
+    [
+     "DBL102-01L",
+     5,
+     0
+    ],
+    [
+     "DBL81-02S",
+     7,
+     6
+    ]
+   ],
+   [
+    [
+     "DBL102-01L",
+     8,
+     0
+    ],
+    [
+     "DBL101-01L",
+     8,
+     0
+    ],
+    [
+     "DBL75-01S",
+     8,
+     0
+    ],
+    [
+     "DBL17-05S",
+     8,
+     7
+    ],
+    [
+     "DBL39-03S",
+     10,
+     7
+    ],
+    [
+     "DBL34-01S",
+     10,
+     7
+    ]
+   ],
+   [
+    [
+     "DBL102-04U",
+     5,
+     0
+    ],
+    [
+     "DBL102-02L",
+     5,
+     0
+    ],
+    [
+     "DBL102-01L",
+     8,
+     0
+    ],
+    [
+     "DBL68-01S",
+     7,
+     7
+    ],
+    [
+     "DBL17-05S",
+     9,
+     7
+    ],
+    [
+     "DBL06-12S",
+     7,
+     7
+    ]
+   ],
+   [
+    [
+     "DBL102-04U",
+     14,
+     0
+    ],
+    [
+     "DBL81-02S",
+     8,
+     6
+    ],
+    [
+     "DBL75-01S",
+     9,
+     0
+    ],
+    [
+     "DBL102-02L",
+     10,
+     0
+    ],
+    [
+     "DBL102-01L",
+     10,
+     0
+    ],
+    [
+     "DBL101-01L",
+     10,
+     0
+    ]
+   ],
+   [
+    [
+     "DBL102-04U",
+     8,
+     0
+    ],
+    [
+     "DBL101-01L",
+     8,
+     0
+    ],
+    [
+     "DBL81-02S",
+     7,
+     6
+    ],
+    [
+     "DBL71-02S",
+     7,
+     0
+    ],
+    [
+     "DBL102-01L",
+     8,
+     0
+    ],
+    [
+     "DBL102-02L",
+     10,
+     0
+    ]
+   ],
+   [
+    [
+     "DBL102-04U",
+     14,
+     0
+    ],
+    [
+     "DBL102-02L",
+     12,
+     0
+    ],
+    [
+     "DBL102-01L",
+     12,
+     0
+    ],
+    [
+     "DBL06-11S",
+     10,
+     7
+    ],
+    [
+     "DBL68-01S",
+     9,
+     7
+    ],
+    [
+     "DBL17-05S",
+     8,
+     7
+    ]
+   ],
+   [
+    [
+     "DBL102-04U",
+     14,
+     0
+    ],
+    [
+     "DBL99-01L",
+     5,
+     0
+    ],
+    [
+     "DBL102-01L",
+     14,
+     0
+    ],
+    [
+     "DBL17-05S",
+     8,
+     7
+    ],
+    [
+     "DBL06-11S",
+     10,
+     7
+    ],
+    [
+     "DBL66-01S",
+     10,
+     7
+    ]
+   ],
+   [
+    [
+     "DBL102-04U",
+     8,
+     0
+    ],
+    [
+     "DBL102-01L",
+     8,
+     0
+    ],
+    [
+     "DBL101-01L",
+     10,
+     0
+    ],
+    [
+     "DBL39-03S",
+     8,
+     7
+    ],
+    [
+     "DBL67-02S",
+     7,
+     7
+    ],
+    [
+     "DBL81-02S",
+     7,
+     5
+    ]
+   ],
+   [
+    [
+     "DBL102-04U",
+     14,
+     0
+    ],
+    [
+     "DBL75-01S",
+     14,
+     0
+    ],
+    [
+     "DBL102-01L",
+     14,
+     0
+    ],
+    [
+     "DBL41-01S",
+     7,
+     7
+    ],
+    [
+     "DBL31-03S",
+     7,
+     0
+    ],
+    [
+     "DBL06-11S",
+     8,
+     7
+    ]
+   ],
    [
     [
      "DBL93-02L",
@@ -432,264 +785,9 @@
      7,
      7
     ]
-   ],
-   [
-    [
-     "DBL102-01L",
-     10,
-     0
-    ],
-    [
-     "DBL101-02U",
-     10,
-     0
-    ],
-    [
-     "DBL68-03U",
-     11,
-     0
-    ],
-    [
-     "DBL50-01S",
-     9,
-     7
-    ],
-    [
-     "DBL10-02S",
-     7,
-     7
-    ],
-    [
-     "DBL39-03S",
-     8,
-     7
-    ]
-   ],
-   [
-    [
-     "DBL102-01L",
-     10,
-     0
-    ],
-    [
-     "DBL66-01S",
-     9,
-     7
-    ],
-    [
-     "DBL75-01S",
-     10,
-     0
-    ],
-    [
-     "DBL101-02U",
-     8,
-     0
-    ],
-    [
-     "DBL36-01S",
-     10,
-     7
-    ],
-    [
-     "DBL68-03U",
-     8,
-     0
-    ]
-   ],
-   [
-    [
-     "DBL42-01U",
-     14,
-     0
-    ],
-    [
-     "DBL101-01L",
-     14,
-     0
-    ],
-    [
-     "DBL100-02L",
-     13,
-     0
-    ],
-    [
-     "DBL67-01S",
-     7,
-     7
-    ],
-    [
-     "DBL67-04S",
-     14,
-     7
-    ],
-    [
-     "DBL67-05S",
-     14,
-     0
-    ]
-   ],
-   [
-    [
-     "DBL101-02U",
-     10,
-     0
-    ],
-    [
-     "DBL101-01L",
-     14,
-     0
-    ],
-    [
-     "DBL67-01S",
-     13,
-     7
-    ],
-    [
-     "DBL75-01S",
-     11,
-     0
-    ],
-    [
-     "DBL68-03U",
-     9,
-     0
-    ],
-    [
-     "DBL102-01L",
-     8,
-     0
-    ]
-   ],
-   [
-    [
-     "DBL100-02L",
-     8,
-     0
-    ],
-    [
-     "DBL75-01S",
-     7,
-     0
-    ],
-    [
-     "DBL102-01L",
-     8,
-     0
-    ],
-    [
-     "DBL101-01L",
-     10,
-     0
-    ],
-    [
-     "DBL67-01S",
-     9,
-     7
-    ],
-    [
-     "DBL67-02S",
-     14,
-     7
-    ]
-   ],
-   [
-    [
-     "DBL101-02U",
-     10,
-     0
-    ],
-    [
-     "DBL102-01L",
-     10,
-     0
-    ],
-    [
-     "DBL68-03U",
-     9,
-     0
-    ],
-    [
-     "DBL67-01S",
-     11,
-     7
-    ],
-    [
-     "DBL101-01L",
-     14,
-     0
-    ],
-    [
-     "DBL75-01S",
-     9,
-     0
-    ]
-   ],
-   [
-    [
-     "DBL68-03U",
-     9,
-     0
-    ],
-    [
-     "DBL101-02U",
-     14,
-     0
-    ],
-    [
-     "DBL36-01S",
-     7,
-     7
-    ],
-    [
-     "DBL20-05S",
-     9,
-     7
-    ],
-    [
-     "DBL07-07S",
-     8,
-     7
-    ],
-    [
-     "DBL27-05S",
-     7,
-     4
-    ]
-   ],
-   [
-    [
-     "DBL42-01U",
-     11,
-     0
-    ],
-    [
-     "DBL67-01S",
-     9,
-     7
-    ],
-    [
-     "DBL100-02L",
-     8,
-     0
-    ],
-    [
-     "DBL102-02L",
-     5,
-     0
-    ],
-    [
-     "DBL101-01L",
-     14,
-     0
-    ],
-    [
-     "DBL102-01L",
-     10,
-     0
-    ]
    ]
-  ]
+  ],
+  "bancs": "jsjjjjsssjjjj"
  },
  "recos": {
   "DBL101-01L": [
@@ -750,6 +848,11 @@
   ],
   "DBL99-04L": [
    "EqIco_1841"
+  ],
+  "DBL102-04U": [
+   "EqIco_2050",
+   "EqIco_1969",
+   "EqIco_1513+"
   ]
  }
 }
