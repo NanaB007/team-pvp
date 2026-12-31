@@ -1,8 +1,9 @@
 """Fabrique telecharger/maj.json : ce qui a change depuis la 4.7, la premiere appli qui lit ce fichier. L'appli le telecharge toute seule.
 python3 donnees/publier.py [--apk code nom lien "nouveaute" ...]
-Les donnees de depart viennent de l'etiquette git v4.7. Sans elle : python3 donnees/publier.py --base ancien_donnees.js"""
+Les donnees de depart sont celles de la 4.7, prises dans l'historique git. Sans lui : python3 donnees/publier.py --base ancien_donnees.js"""
 import base64, json, os, subprocess, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
+V47 = "ac0f1b8990d029bac300135e75cd84553bcd2cd1"         # l'envoi (commit) de la 4.7. Ne pas changer : c'est ce qu'ont ceux qui ne l'ont jamais mise a jour
 ASSETS = os.path.join(ICI, "..", "appli", "assets")
 def texte(s): return json.JSONDecoder().raw_decode(s[s.index("{"):])[0]
 def lire(f): return texte(open(f, encoding="utf8").read())
@@ -37,7 +38,7 @@ def fabriquer(base, neuf, apk=None, images=os.path.join(ASSETS, "img"), couleurs
 if __name__ == "__main__":
     a = sys.argv; apk = None; sortie = os.path.join(ICI, "..", "telecharger", "maj.json")
     if "--apk" in a: i = a.index("--apk"); apk = {"code": int(a[i + 1]), "nom": a[i + 2], "lien": a[i + 3], "nouveau": [x for x in a[i + 4:] if not x.startswith("--base")]}
-    base = lire(a[a.index("--base") + 1]) if "--base" in a else texte(subprocess.run(["git", "-C", ICI, "show", "v4.7:appli/assets/donnees.js"], capture_output=True, text=True, encoding="utf8", check=True).stdout)
+    base = lire(a[a.index("--base") + 1]) if "--base" in a else texte(subprocess.run(["git", "-C", ICI, "show", V47 + ":appli/assets/donnees.js"], capture_output=True, text=True, encoding="utf8", check=True).stdout)
     m = fabriquer(base, lire(os.path.join(ASSETS, "donnees.js")), apk)
     json.dump(m, open(sortie, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     print("maj.json :", os.path.getsize(sortie) // 1024, "Ko,", len(m["persos"]), "persos,", len(m["equip"]), "equipements,", len(m["images"]), "images")

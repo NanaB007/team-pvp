@@ -30,7 +30,7 @@ Android accepte une mise à jour seulement si elle a **la même clé** que l'anc
 - Nouvelle méta seulement : `python3 donnees/publier.py`, puis envoie sur GitHub.
 - Nouvelle version aussi : `python3 donnees/publier.py --apk 36 4.8 https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.8.apk "Une nouveauté"`.
 
-Le script compare avec les données de la 4.7. Il les prend dans l'étiquette git `v4.7`.
+Le script compare avec les données de la 4.7. Il les prend tout seul dans l'historique du projet.
 
 ## Sortir une version
 
