@@ -8,16 +8,16 @@ Gratuit. Pas d'App Store, pas de compte à payer.
 2. Touche **Partager**, puis **Sur l'écran d'accueil**, puis **Ajouter**.
 3. Ouvre **Team PvP** depuis ton écran d'accueil.
 
-Fais-le avant de lire tes persos : Safari et l'icône ont chacun leur mémoire.
+Fais-le avant de scanner tes persos : Safari et l'icône ont chacun leur mémoire.
 
-## Lire tes persos
+## Scanner tes persos
 
 ![Les 4 étapes](images/iphone.png)
 
 1. Ouvre le **Centre de contrôle** et touche le rond d'enregistrement.
 2. Dans le jeu, fais défiler doucement la liste de tes persos, puis celle de tes équipements.
 3. Arrête : touche le signal rouge, en haut.
-4. Dans Team PvP, touche **Lire ma vidéo**, puis **Choisir ma vidéo**.
+4. Dans Team PvP, touche **Scanner**, puis **Choisir ma vidéo**.
 
 La vidéo reste dans ton iPhone. Tu peux l'effacer après.
 

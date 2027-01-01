@@ -28,7 +28,7 @@ Android accepte une mise à jour seulement si elle a **la même clé** que l'anc
 À partir de la 4.7, l'appli Android lit `telecharger/maj.json` à chaque lancement.
 
 - Nouvelle méta seulement : `python3 donnees/publier.py`, puis envoie sur GitHub.
-- Nouvelle version aussi : `python3 donnees/publier.py --apk 36 4.8 https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-4.8.apk "Une nouveauté"`.
+- Nouvelle version aussi : `python3 donnees/publier.py --apk 37 5.0 https://github.com/NanaB007/team-pvp/raw/main/telecharger/TeamPvP-5.0.apk "Une nouveauté"`.
 
 Le script compare avec les données de la 4.7. Il les prend tout seul dans l'historique du projet.
 

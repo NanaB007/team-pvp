@@ -153,12 +153,12 @@ public class Bulle extends Service {
         haut.addView(astuce, new LinearLayout.LayoutParams(-2, -2)); boite.addView(haut);
 
         menu = new LinearLayout(this); menu.setOrientation(LinearLayout.VERTICAL); menu.setBackground(forme(new int[]{0xFA2E323C, 0xFA1B1E25, 0xFA121418}, 0xFF6B5A2A, 22)); menu.setPadding(dp(15), dp(14), dp(15), dp(16)); menu.setVisibility(View.GONE);
-        texte = ecrire("", 17, BLANC, true); menu.addView(texte);
+        texte = ecrire("", 16, BLANC, true); menu.addView(texte);
         LinearLayout ligne = new LinearLayout(this); LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, -2); pl.topMargin = dp(11);
         nPersos = nombre(ligne, "Persos"); nEquips = nombre(ligne, "Équipements"); nJoueurs = nombre(ligne, "Joueurs"); menu.addView(ligne, pl);
         voir = bouton("Voir ma team", true, new View.OnClickListener() { @Override public void onClick(View v) { rendre(); } }); menu.addView(voir);
-        menu.addView(bouton("Continuer à lire", false, new View.OnClickListener() { @Override public void onClick(View v) { commencer(); } }));
-        TextView f = ecrire("Fermer la bulle", 15, GRIS, false); f.setGravity(Gravity.CENTER); f.setPadding(dp(10), dp(14), dp(10), dp(4)); f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { stopSelf(); } }); menu.addView(f);
+        menu.addView(bouton("Continuer", false, new View.OnClickListener() { @Override public void onClick(View v) { commencer(); } }));
+        TextView f = ecrire("Fermer la bulle", 15, GRIS, false); f.setGravity(Gravity.CENTER); f.setPadding(dp(10), dp(16), dp(10), dp(10)); f.setMinHeight(dp(48)); f.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { stopSelf(); } }); menu.addView(f);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(286), -2); p.topMargin = dp(4); boite.addView(menu, p);
 
         place = new WindowManager.LayoutParams(-2, -2, Build.VERSION.SDK_INT >= 26 ? 2038 : WindowManager.LayoutParams.TYPE_PHONE, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
@@ -320,9 +320,9 @@ public class Bulle extends Service {
         int p = etoiles.size(), e = nbEquips(), nt = equipes.size(); boolean joueurs = p + e == 0 && nt > 0;
         nPersos.setText(String.valueOf(p)); nEquips.setText(String.valueOf(e)); nJoueurs.setText(String.valueOf(nt));
         voir.setText(!joueurs ? "Voir ma team" : nt > 1 ? "Voir les statistiques" : "Voir la team"); voir.setVisibility(p + e + nt == 0 ? View.GONE : View.VISIBLE);
-        texte.setText(p + e + nt == 0 ? "Rien reconnu. Ouvre ta liste de persos, ou le profil d'un joueur." : joueurs && nt == 1 ? "La team est lue !" : "C'est lu !");
+        texte.setText(p + e + nt == 0 ? "Rien reconnu. Ouvre ta liste de persos, ou le profil d'un joueur." : joueurs && nt == 1 ? "La team est lue !" : p > 0 && e == 0 ? "Persos lus ! Pour tes équipements : ouvre leur liste, puis touche « Continuer »." : "C'est lu !");
         // le menu doit tenir dans l'ecran : la bulle se decale, puis revient a sa place
-        int x = Math.max(0, Math.min(place.x, large - dp(286) - dp(8))), y = Math.max(0, Math.min(place.y, haute - dp(430)));
+        int x = Math.max(0, Math.min(place.x, large - dp(286) - dp(8))), y = Math.max(0, Math.min(place.y, haute - dp(480)));
         if (x != place.x || y != place.y) { avantX = place.x; avantY = place.y; place.x = x; place.y = y; placer(); }
         menu.setVisibility(View.VISIBLE);
     }

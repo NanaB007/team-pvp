@@ -1,5 +1,30 @@
 # Ce qui a changé
 
+## 5.0 — 01/01/2027 (Android et iPhone)
+
+**Tout est mieux rangé**
+- « Scanner » est toujours en haut, sur toutes les pages. Le même mot partout.
+- « Ma team » : « Copier dans le jeu » et « Autres teams » sont en premier. Ta team passe avant les messages.
+- « À faire en premier » : touche une ligne, tu arrives au bon endroit. « ‹ Retour » te ramène où tu étais.
+- « À farmer » : tu touches un combattant, tu vois ses équipements. Plus besoin de tout faire défiler.
+- « Méta » : 4 onglets, Teams, Joueurs, Persos et PROUD. « Comparer avec mes persos » donne le résultat tout de suite.
+- « Vérifier » : « Analyser » reste visible en bas.
+- « Persos » : un tri par couleur. Sauvegarder, restaurer et effacer sont rangés dans « Sauvegarde ». Effacer est en rouge.
+- Une erreur ? Un message te laisse « Annuler ».
+- Les fenêtres se ferment avec la croix, toujours visible.
+- Moins de texte : les explications s'ouvrent quand tu les touches.
+
+**Jouable, ou pas ?**
+- Des gros boosts ne suffisent pas. Chaque combattant dit s'il est vraiment joué : « Jouable », « À tester », « À monter » ou « Pas prouvé ».
+- Touche le perso : tu vois pourquoi, et ce qu'il lui faut (étoiles, Zenkai, équipement exclusif).
+- L'appli préfère un peu les persos déjà vus au combat. Un perso sans son Zenkai ne profite plus de toute sa réputation.
+- Quand deux combattants se valent, l'appli montre les deux. C'est toi qui décides.
+
+**Corrigé**
+- « Persos à monter » montrait surtout des persos déjà au maximum, et oubliait tes combattants. Maintenant, chaque ligne dit ce que ta team gagne.
+- Un EXTREME ou un HERO n'est plus proposé sur un banc de soutien.
+- Le palier C ne veut pas toujours dire « très joué » : un perso qui vient de recevoir son équipement exclusif y passe une saison.
+
 ## 4.7 — 31/12/2026 (Android et iPhone)
 
 **De meilleures teams**

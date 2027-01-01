@@ -21,7 +21,7 @@ let soutien=false,       // facon de jouer de la derniere team notee
 function noteTeam(w,aff,ex=1){
   const f=w[0]+w[1]+w[2],s=f+BANC*(w[3]+w[4]+w[5]);let m=0,q=0;
   for(let e=0;e<5;e++){let a=0,b=0,c=0;for(let k=0;k<6;k++){const v=w[k]*aff[k][e];if(k<3)q+=v;if(v>a){c=b;b=a;a=v}else if(v>b){c=b;b=v}else if(v>c)c=v}m+=a+b+c}
-  const six=((1-POIDS_COULEUR)*s+POIDS_COULEUR*m/5)*ex,trois=SOUTIEN*((1-POIDS_COULEUR)*f+POIDS_COULEUR*q/5);
+  const six=((1-POIDS_COULEUR)*s+POIDS_COULEUR*m/5)*ex,trois=SOUTIEN*((1-POIDS_COULEUR)*f+POIDS_COULEUR*q/5)*ex;
   soutien=STYLE?STYLE==="s":trois>six;return soutien?trois:six;
 }
 /* Paliers officiels des combats classes : ils suivent l'utilisation. C = tres joue (donc fort, sans bonus) ... Z = tres peu joue (faible, gros bonus).
@@ -31,6 +31,17 @@ const JOUE={"Exclusivité":1.5,FESTIVAL:1,"FESTIVAL 2":1,C:1.6,B:1.1,A:.9,S:.75,
 /* FORCE : place du perso dans 5 classements (0 a 1), le plus fiable compte le plus : utilisation officielle (24/12), classement PvP japonais (30/12),
    teams du haut du classement depuis le 23/12, saison d'avant, createurs. Calcul : donnees/force.py. Chaque team sert a verifier les autres. */
 const FORCE=D.teams.force||{},POIDS_FORCE=.8,EXPO_JOUE=.5;
+/* JOUABLE pour de vrai ? De gros boosts ne suffisent pas : il faut que le perso sache se battre. PREUVE (donnees/force.py) dit ce qu'on a vu :
+   o = rang dans le Top 20 officiel (il ne compte que les persos mis au combat), a = la saison d'avant, j = classement japonais, v = fois vu en combat, b = fois vu au banc.
+   Niveau 3 = prouve en combat, 2 = souvent joue, 1 = peu vu, 0 = pas de preuve. Verifie sur 21 teams du haut du classement, chacune retiree de ses propres preuves :
+   61 combattants sur 63 ont le niveau 2 ou 3. */
+const PREUVE=D.teams.preuve||{},POIDS_PREUVE=[.9,.95,1,1],PART_ZENKAI=.4;
+/* Un perso qui vient de recevoir son equipement exclusif passe une saison en palier C, meme peu joue (regle officielle, dblegends.net/news/5937).
+   Palier C + exclusif + aucun classement : on ne peut pas dire qu'il est tres joue. */
+const JOUE_REGLE=1.2,parRegle=c=>{const p=PREUVE[c]||{};return D.paliers[0][c]==="C"&&!!EXCLU[c]&&!p.o&&!p.a&&!p.j&&!p.v};
+const niveauPreuve=c=>{const p=PREUVE[c]||{},t=D.paliers[0][c];return faibleRarete(P[c])?0:p.o||p.v?3:p.j||p.a||t==="C"&&!parRegle(c)?2:p.b||t==="B"||t==="C"||t==="Exclusivité"?1:0};
+/** Les classements montrent le perso AVEC son Zenkai : sans lui, il ne garde qu'une part de sa reputation. */
+const eveil=(c,zk)=>P[c].zk?PART_ZENKAI+(1-PART_ZENKAI)*Math.min(zk||0,7)/7:1;
 /** Nom court, lisible sur une petite carte : « Super Saiyan 4 Son Goku & Vegeta » -> « Goku & Vegeta SS4 ». */
 function nomCourt(n){
   const F=[["Super Saiyan divin SS évolué","Bleu évolué"],["Super Saiyan divin SS Kaioken","Bleu Kaioken"],["Super Saiyan divin SS","Bleu"],["Super Saiyan divin","Divin"],["Super Saiyan Rosé","Rosé"],["Super Saiyan légendaire","SS légendaire"],["Super Saiyan 4 ultra puissance max","SS4 max"],["Super Saiyan 4","SS4"],["Super Saiyan 3","SS3"],["Super Saiyan 2","SS2"],["Super Saiyan","SS"]];
@@ -64,13 +75,14 @@ function effetPalier(p,r,e,zk){
   const b=D.paliers[1][p];if(!b)return 1;const [d,g]=b[zk?1:0];let x=(1+d/300)*(1+g/200);
   return x**(p.startsWith("FESTIVAL")?.7:.3);      // le bonus LL du palier Exclusivite a ete retire du jeu le 23/12/2026
 }
+const reputation=(c,zk)=>{const j=parRegle(c)?JOUE_REGLE:JOUE[D.paliers[0][c]]??JOUE_INCONNU,v=eveil(c,zk);return (j>1?1+(j-1)*v:j)**EXPO_JOUE*(1+POIDS_FORCE*(FORCE[c]||0)*v)*POIDS_PREUVE[niveauPreuve(c)]};
 function preparer(compte){
   const I={};
   for(const c in compte.persos){
     if(!P[c])continue;
     const [e,zk]=compte.persos[c],i=info(c),m=D.meta[c],force=Math.max(P[c].f[Math.min(e||0,14)],1);
     I[c]={...i,code:c,e:e||0,zenkai:zk||0,meta:m,zz:[...boostsDe(c,e||0),...zenkaiDe(c,zk)],
-      valeur:force*(RARETE[i.r]||1)*(1+(META[m]||0)*TIER_LIST)*(JOUE[D.paliers[0][c]]??JOUE_INCONNU)**EXPO_JOUE*(1+POIDS_FORCE*(FORCE[c]||0))*(1+RECENT*Math.min(i.id/idMax,1)**3)*(1+ZENKAI_PERSO*(zk||0))*peuEtoiles(e||0)*partExclu(c,compte)*effetPalier(D.paliers[0][c],i.r,e||0,zk)};
+      valeur:force*(RARETE[i.r]||1)*(1+(META[m]||0)*TIER_LIST)*reputation(c,zk)*(1+RECENT*Math.min(i.id/idMax,1)**3)*(1+ZENKAI_PERSO*(zk||0))*peuEtoiles(e||0)*partExclu(c,compte)*effetPalier(D.paliers[0][c],i.r,e||0,zk)};
   }
   return I;
 }
@@ -260,8 +272,19 @@ function meilleure(compte,opt){
     }
     if(!mieux||s>mieux.s)mieux={s,t};
   }
+  // la meilleure team avec UN autre combattant : si elle est presque aussi forte, c'est au joueur de choisir
+  let proche=null;
+  if(!opt?.deja){const base=mieux.t,l=[];
+    for(const d of cand)if(!base.slice(0,3).includes(d))for(let a=0;a<3;a++){const u=[...base],j=u.indexOf(d);if(j>=0)u[j]=u[a];u[a]=d;l.push([note(u),u])}
+    for(let [s,u] of l.sort((x,y)=>y[0]-x[0]).slice(0,12)){
+      for(let tour=0;tour<8;tour++){let bt=null;const voir=v=>{const z=note(v);if(z>s*(1+1e-9)){s=z;bt=v}};
+        for(const b of [1,2]){const v=[...u];[v[0],v[b]]=[v[b],v[0]];voir(v)}
+        for(let d=0;d<n;d++)if(!u.includes(d))for(let a=3;a<6;a++){const v=[...u];v[a]=d;voir(v)}
+        if(!bt)break;u=bt}
+      if(!proche||s>proche.s)proche={s,u}}
+    if(proche){const q=base.slice(0,3),z=proche.u.slice(0,3);proche={part:proche.s/mieux.s,sort:tri[q.find(k=>!z.includes(k))],entre:tri[z.find(k=>!q.includes(k))]}}}
   const t=mieux.t;note(t);const pur=soutien,force=Object.fromEntries(t.map((c,k)=>[tri[c],w[k]]));
-  return {I,leader:tri[t[0]],trio:t.slice(0,3).map(k=>tri[k]),banc:t.slice(3).sort((a,b)=>force[tri[b]]-force[tri[a]]).map(k=>tri[k]),eq,valeur,force,soutien:pur,note:mieux.s};
+  return {I,leader:tri[t[0]],trio:t.slice(0,3).map(k=>tri[k]),banc:t.slice(3).sort((a,b)=>force[tri[b]]-force[tri[a]]).map(k=>tri[k]),eq,valeur,force,soutien:pur,note:mieux.s,proche};
 }
 
 function aFarmer(c,sac,n,fiches,k,compte){
@@ -292,7 +315,7 @@ function calculer(compte,opt){STYLE=opt?.style||"";try{return calculerTeam(compt
 function calculerTeam(compte,opt){
   const d={total:Object.keys(compte.persos).length,lu_le:compte.lu_le,team:[]},r=meilleure(compte,opt);
   meta(d,compte);if(!r)return d;
-  const {I,leader,trio,banc,force}=r,faible=Math.min(...trio.map(c=>force[c])),team=[...trio,...banc],sac=compte.sac||[];d.note=r.note;d.titre=titre(trio);
+  const {I,leader,trio,banc,force}=r,faible=Math.min(...trio.map(c=>force[c])),team=[...trio,...banc],sac=compte.sac||[];d.note=r.note;d.titre=titre(trio);d.proche=r.proche&&r.proche.part>=PROCHE?{part:r.proche.part,sort:court(r.proche.sort),entre:{...court(r.proche.entre),joue:jouabilite(r.proche.entre,I[r.proche.entre].e,I[r.proche.entre].zenkai,compte)}}:null;
   const U=utilesDe(I),tg=c=>new Set([...I[c].ts].filter(t=>U.has(t)));
   const recu=(a,c)=>gain(I[a].zz,I[c],a===leader||c===leader);
   const fiches=team.map(c=>I[c]),Bs=team.map((_,k)=>boostsRecus(fiches,k)),pris=new Set(),[,noms]=partager(trio,r.eq,r.valeur,fiches,Bs,pris);
@@ -301,7 +324,7 @@ function calculerTeam(compte,opt){
   for(const c of banc)if(jouable(c)){const k=team.indexOf(c);noms[c]=partager([c],r.eq,r.valeur,[I[c],...fiches.filter(x=>x!==I[c])],[Bs[k]],pris)[1][c]}
   d.soutien=r.soutien||!banc.some(jouable);       // personne au banc ne sait se battre : c'est du soutien
   for(const c in noms)for(const e of noms[c]){const k=team.indexOf(c),B=Bs[k],p=I[c].pt;const u=1+Object.keys(B).reduce((s,x)=>s+p[x]*B[x],0);e.exclu=!!EXCLU[c]&&e.k in EXCLU[c].l;e.gain=Math.round(e.g/u*1000)/10;e.maxi=Math.round(e.gm/u*1000)/10;delete e.g;delete e.gm}
-  d.team=team.map(c=>({...court(c),etoiles:I[c].e,niveau:compte.persos[c][2]||0,zenkai:I[c].zenkai,palier:D.paliers[0][c]||"",combat:trio.includes(c),leader:c===leader,jouable:jouable(c),
+  d.team=team.map(c=>({...court(c),etoiles:I[c].e,niveau:compte.persos[c][2]||0,zenkai:I[c].zenkai,palier:D.paliers[0][c]||"",combat:trio.includes(c),leader:c===leader,jouable:jouable(c),joue:jouabilite(c,I[c].e,I[c].zenkai,compte),
     recu:trio.includes(c)?Math.round(team.reduce((s,a)=>s+recu(a,c),0)):0,aide:trio.filter(x=>x!==c&&recu(c,x)>0),equip:noms[c]||[],exclu:trio.includes(c)||jouable(c)?ficheExclu(c,compte):null,
     z:P[c].zt[Math.min(niveauZ(I[c].e),P[c].zt.length-1)]||""}));
   const com=[...tg(trio[0])].filter(t=>tg(trio[1]).has(t)&&tg(trio[2]).has(t)),nomTag=t=>{const i=P[trio[0]].ts.indexOf(t);return i<0?t:P[trio[0]].t[i]};
@@ -310,6 +333,25 @@ function calculerTeam(compte,opt){
   d.farm=trio.map((c,k)=>({...court(c),liste:aFarmer(c,sac,compte.recp?.[c]?5:3,fiches,k,compte)}));
   conseils(d,I,trio,team,leader);d.exclus=exclusUtiles(I,team,compte);
   return d;
+}
+/** Au-dessus de 98.5 % de la force, le calcul n'est pas assez precis pour trancher. */
+const PROCHE=.985;
+const placeDe=n=>n===1?"1er":n+"e";
+/** Peut-on jouer ce perso, chez CE joueur ? n = niveau de preuve ; pour = ce qui le prouve ; faut = ce qu'il lui faut, et s'il l'a. pret = il a tout.
+    Les seuils viennent des vrais combattants du haut du classement : 37 sur 39 ont 5 etoiles ou plus, et tous ceux qui ont un Zenkai sont au rang 4 ou plus. */
+function jouabilite(c,e,zk,compte){
+  if(!P[c])return null;const p=PREUVE[c]||{},t=D.paliers[0][c],n=niveauPreuve(c),pour=[],faut=[],x=compte?etatExclu(c,compte):EXCLU[c]?"?":"";
+  if(p.o)pour.push(placeDe(p.o)+" perso le plus joué au combat (Top 20 officiel).");
+  if(p.v)pour.push("Vu "+p.v+" fois au combat chez les joueurs du haut du classement.");
+  if(p.j)pour.push(placeDe(p.j)+" du classement PvP japonais.");
+  if(!p.o&&p.a)pour.push(placeDe(p.a)+" du Top 20 officiel la saison d'avant.");
+  if(t==="C"&&!parRegle(c))pour.push("Palier C : très joué ces deux dernières saisons.");
+  if(!pour.length)pour.push(faibleRarete(P[c])?"Un "+(P[c].r==="HERO"?"HERO":"EXTREME")+" ne se bat pas en combat classé. Il sert seulement au banc.":p.b?"Vu au banc chez les meilleurs joueurs, mais pas au combat.":t==="C"?"Palier C, mais ça peut venir de son nouvel équipement exclusif. Il n'est dans aucun classement.":t==="B"?"Palier B : un peu joué cette saison. Il n'est dans aucun classement.":t==="Exclusivité"?"Il est récent : pas encore assez de combats pour juger.":"Je ne l'ai vu au combat dans aucun classement.");
+  faut.push({ok:e>=5,t:e>=5?"Assez d'étoiles":"5 étoiles ou plus (il en a "+e+")"});
+  if(P[c].zk)faut.push({ok:zk>=4,t:zk>=7?"Zenkai 7":zk>=4?"Zenkai "+zk+" : ça marche, vise le 7":"Son Zenkai, au rang 4 ou plus"+(zk?" (il est au rang "+zk+")":"")});
+  if(x)faut.push({ok:x==="oui"?true:x==="?"?null:false,t:x==="oui"?"Son équipement exclusif":"Son équipement exclusif : « "+EXCLU[c].nom+" »"});
+  const pret=faut.every(f=>f.ok!==false);
+  return {n,pret,mot:faibleRarete(P[c])?"Banc seulement":n>0&&!pret?"À monter":n>1?"Jouable":n?"À tester":"Pas prouvé",etat:n>1&&pret?"ok":n===1&&pret?"":"non",pour,faut,iv:!!P[c].iv};
 }
 const ficheExclu=(c,compte)=>EXCLU[c]?{etat:etatExclu(c,compte),k:EXCLU[c].k,nom:EXCLU[c].nom,image:EXCLU[c].image,ou:EXCLU[c].ou,plus:Math.round(EXCLU[c].g*100)}:null;
 /** Les exclusifs que le joueur n'a pas et qui rendraient sa team plus forte : chaque perso est essaye, avec, a toutes les places. */
@@ -322,16 +364,18 @@ function exclusUtiles(I,team,compte,proud){
 }
 /** Ce qu'il faut monter, obtenir et eveiller. trio = ceux qui se battent. */
 function conseils(d,I,trio,team,leader,proud){
-  const g=(c,e)=>trio.reduce((s,x)=>s+gain(boostsDe(c,e),info(x),x===leader),0)/trio.length,a=[];
-  for(const c of CODES){
-    if(trio.includes(c)||!P[c].zt.length)continue;
-    if(faibleRarete(P[c])&&!trio.every(x=>aide1(boostsDe(c,7),info(x))))continue;
-    const f={...court(c),maxi:rond(g(c,7))};
-    if(I[c]){f.etoiles=I[c].e;f.actuel=rond(g(c,I[c].e));f.prochain=PALIERS_Z.find(s=>s>I[c].e)||null;a.push(f)}
-  }
-  d.a_monter=a.sort((x,y)=>y.actuel-x.actuel||y.maxi-x.maxi).slice(0,6);d.a_obtenir=manquants(I,team,proud);
+    d.a_monter=monter(I,team,proud);d.a_obtenir=manquants(I,team,proud);
   d.zenkai=Object.keys(I).filter(c=>P[c].zk&&I[c].zenkai<7).map(c=>({...court(c),etoiles:I[c].e,rang:I[c].zenkai,manque:Math.max(0,7-I[c].e),dans_team:team.includes(c),combat:trio.includes(c),
     utile:rond(trio.reduce((s,x)=>s+gain(zenkaiDe(c,7),info(x),x===leader||c===leader),0)/trio.length)})).sort((x,y)=>y.combat-x.combat||y.dans_team-x.dans_team||y.utile-x.utile).slice(0,6);
+}
+/** Tes persos a monter : chacun est essaye dans ta team avec son prochain palier d'etoiles. gain = ce que la team gagne, en %. */
+function monter(I,team,proud){
+  const t=team.map(c=>I[c]);if(t.length<6||t.some(x=>!x))return [];const n0=noteSix(t,proud),o=[];
+  const l=Object.keys(I).filter(c=>I[c].e<7&&P[c].zt.length&&!faibleRarete(P[c])),vise=c=>PALIERS_Z.find(s=>s>I[c].e);
+  const faire=n=>preparer({persos:Object.fromEntries(l.map(c=>[c,[n(c),0,0]])),sac:[]}),J=faire(vise),K=faire(c=>I[c].e);
+  for(const c of l){if(!J[c])continue;J[c].valeur*=I[c].valeur/K[c].valeur;const la=team.indexOf(c);let b=0;for(let k=0;k<6;k++){if(la>=0&&k!==la)continue;const u=[...t];u[k]=la>=0&&I[c].eq?{...J[c],eq:I[c].eq}:J[c];b=Math.max(b,noteSix(u,proud))}
+    const g=Math.round((b/n0-1)*100);if(g>=1)o.push({...court(c),etoiles:I[c].e,prochain:vise(c),gain:g,dans_team:la>=0,combat:la>=0&&(la<3||!!proud)})}
+  return o.sort((x,y)=>y.gain-x.gain||y.combat-x.combat).slice(0,6);
 }
 /** Les persos qui te manquent et qui rendraient ta team la plus forte : chacun est essaye a toutes les places (compte a 3 etoiles : le premier palier utile). */
 function manquants(I,team,proud){
@@ -503,7 +547,7 @@ function calculerProud(compte,opt){
   const d={mode:"proud",total:Object.keys(compte.persos).length,lu_le:compte.lu_le,team:[]},r=meilleureProud(compte,opt);meta(d,compte);if(!r)return d;
   const t=r.t,l=t.map(c=>({code:c.code,e:c.e,z:c.zenkai})),Q=equipements(l,compte,true),v=verifier(l,compte,true);
   d.note=r.note;d.titre=titre(t.slice(0,3).map(c=>c.code));d.titreB=titre(t.slice(3).map(c=>c.code));
-  d.team=t.map((c,k)=>({...court(c.code),etoiles:c.e,niveau:compte.persos[c.code][2]||0,zenkai:c.zenkai,palier:D.paliers[0][c.code]||"",combat:true,equipe:k<3?"A":"B",leader:k===0,jouable:true,recu:v.recu[k],aide:[],exclu:ficheExclu(c.code,compte),equip:Q[k].mien.map(e=>({nom:e.nom,image:e.image,k:e.k,reco:e.reco,site:e.site,p:e.p,gain:e.note,ok:e.ok,total:e.total})),z:P[c.code].zt[Math.min(niveauZ(c.e),P[c.code].zt.length-1)]||""}));
+  d.team=t.map((c,k)=>({...court(c.code),etoiles:c.e,niveau:compte.persos[c.code][2]||0,zenkai:c.zenkai,palier:D.paliers[0][c.code]||"",combat:true,equipe:k<3?"A":"B",leader:k===0,jouable:true,joue:jouabilite(c.code,c.e,c.zenkai,compte),recu:v.recu[k],aide:[],exclu:ficheExclu(c.code,compte),equip:Q[k].mien.map(e=>({nom:e.nom,image:e.image,k:e.k,reco:e.reco,site:e.site,p:e.p,gain:e.note,ok:e.ok,total:e.total})),z:P[c.code].zt[Math.min(niveauZ(c.e),P[c.code].zt.length-1)]||""}));
   d.pourquoi={a:{tags:v.tags,couleurs:v.couleurs,ll:v.ll},b:v.b,faible:v.faible,trioC:v.trioC,trioChef:v.trioChef};
   d.farm=t.map((c,k)=>({...court(c.code),liste:Q[k].jeu}));conseils(d,r.I,t.map(c=>c.code),t.map(c=>c.code),t[0].code,true);d.exclus=exclusUtiles(r.I,t.map(c=>c.code),compte,true);return d;
 }
@@ -516,6 +560,6 @@ function quiPorte(images,persos){
   const l=images.map(nomImage).filter(Boolean);if(l.length<4)return null;
   const t=CODES.filter(c=>l.every(k=>(PAR_NOM[k]||[]).some(e=>peut(e,c)))),a=t.filter(c=>c in persos);return a.length===1?a[0]:t.length===1?t[0]:null;
 }
-return {exclu:(c,compte)=>ficheExclu(c,compte),horsListe,quiPorte,recoConnu:c=>!!RECOS[c],etat,calculerProud,completer,equipements,portables,montrerTeam,topOfficiel,calculer,catalogue,stats,apprendre,ajouterEquip,nomImage,porte:(c,k)=>(PAR_NOM[k]||[]).some(e=>peut(e,c)),nomEquip:k=>PAR_NOM[k]?.[0]?.nom||"",images:k=>[...new Set((PAR_NOM[k]||[]).map(e=>e.i.replace(/\.\w+$/,"")+(k.endsWith("+")?"+":"")))],verifier,age:c=>P[c].id<9000?P[c].id:0,connu:c=>!!P[c],nom:c=>P[c]?.n||"",image:c=>P[c]?.i||"",imageEquip:k=>PAR_NOM[k]?.[0]?.i||""};
+return {jouabilite,exclu:(c,compte)=>ficheExclu(c,compte),horsListe,quiPorte,recoConnu:c=>!!RECOS[c],etat,calculerProud,completer,equipements,portables,montrerTeam,topOfficiel,calculer,catalogue,stats,apprendre,ajouterEquip,nomImage,porte:(c,k)=>(PAR_NOM[k]||[]).some(e=>peut(e,c)),nomEquip:k=>PAR_NOM[k]?.[0]?.nom||"",images:k=>[...new Set((PAR_NOM[k]||[]).map(e=>e.i.replace(/\.\w+$/,"")+(k.endsWith("+")?"+":"")))],verifier,age:c=>P[c].id<9000?P[c].id:0,connu:c=>!!P[c],nom:c=>P[c]?.n||"",image:c=>P[c]?.i||"",imageEquip:k=>PAR_NOM[k]?.[0]?.i||""};
 })();
 if(typeof module!=="undefined")module.exports=Moteur;

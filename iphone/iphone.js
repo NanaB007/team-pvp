@@ -87,9 +87,9 @@ const Web=(()=>{
   choix.onchange=()=>{const l=[...choix.files];choix.value="";lire(l)};
 
   const OU={
-    compte:["Lire mes persos et mes équipements","Fais défiler tes listes","Dans Équipe, touche un perso, puis fais défiler doucement. Pareil pour les équipements."],
-    team:["Lire une team","Ouvre le profil du joueur","Il faut voir « Équipe actuelle » avec ses 6 persos. Reste 2 secondes."],
-    joueurs:["Lire des joueurs","Ouvre des joueurs du classement","Pour chacun, reste 2 secondes sur « Équipe actuelle ». Une seule vidéo suffit."]
+    compte:["Scanner mes persos et mes équipements","Fais défiler tes listes","Dans Équipe, touche un perso, puis fais défiler doucement. Pareil pour les équipements."],
+    team:["Scanner une team","Ouvre le profil du joueur","Il faut voir « Équipe actuelle » avec ses 6 persos. Reste 2 secondes."],
+    joueurs:["Scanner des joueurs","Ouvre des joueurs du classement","Pour chacun, reste 2 secondes sur « Équipe actuelle ». Une seule vidéo suffit."]
   };
   return {
     demander(k){const [t,a,b]=OU[k];preparer().catch(()=>{});

@@ -36,10 +36,21 @@ def calculer(teams):
     return dict(sorted(f.items(), key=lambda x: (-x[1], x[0])))
 
 
+def preuves(teams):
+    """Qui se bat vraiment ? o = rang dans le Top 20 officiel (il ne compte que les persos mis au combat), a = la saison d'avant, j = classement japonais,
+    v = fois vu en combat dans les teams du haut du classement, b = fois vu au banc."""
+    p = {}
+    for cle, l in (("o", OFFICIEL), ("a", OFFICIEL_AVANT), ("j", JAPON)):
+        for k, x in enumerate(l): p.setdefault(x, {})[cle] = k + 1
+    for t in teams:
+        for k, x in enumerate(t): q = p.setdefault(x, {}); n = "v" if k < 3 else "b"; q[n] = q.get(n, 0) + 1
+    return p
+
+
 if __name__ == "__main__":
     m, e = json.load(open(M, encoding="utf8")), json.load(open(E, encoding="utf8"))
     f = calculer(e["top"]["teams"])
-    m["force"], m["top20"] = f, OFFICIEL
+    m["force"], m["top20"], m["preuve"] = f, OFFICIEL, preuves(e["top"]["teams"])
     m["tiers"] = {n: [x for x, v in f.items() if a <= v < b] for n, a, b in (("Z", .6, 9), ("S", .35, .6), ("A", .05, .35))}
     m["top20_source"] = "dblegends.net/news/1628 (Festival Duel 2026 saison 2, publie le 24/12/2026)"
     m["maj"] = "2026-12-31"

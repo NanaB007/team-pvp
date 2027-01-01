@@ -7,7 +7,7 @@ codes = set(m["force"]) | {c for l in m["tiers"].values() for c in l} | {c for t
 inconnus = sorted(codes - set(d["persos"]))
 if inconnus: sys.exit("Persos inconnus de l'appli : " + ", ".join(inconnus))
 d["meta"] = {c: t for t, l in m["tiers"].items() for c in l}
-d["teams"] = {**e, "top20": m["top20"], "force": m["force"]}
+d["teams"] = {**e, "top20": m["top20"], "force": m["force"], "preuve": m.get("preuve", {})}
 d["version"] = int(datetime.datetime.now().strftime("%y%m%d%H%M"))
 if len(sys.argv) > 1: d["date"] = sys.argv[1]
 open(CIBLE, "w", encoding="utf8").write("const DONNEES=" + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";")
