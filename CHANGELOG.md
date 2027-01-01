@@ -1,5 +1,25 @@
 # Ce qui a changé
 
+## 5.1 — 01/01/2027 (Android et iPhone)
+
+Après un vrai match entre deux teams faites avec l'appli, deux persos ont déçu : Goku (Mini) bleu et Goku & Vegeta Bleu violet.
+
+**Classé ou entre amis**
+- Un choix en haut de « Ma team ». Entre amis, l'appli ne compte plus les bonus de saison.
+
+**Après un match**
+- Touche un perso, puis « Il se bat bien » ou « Décevant ». L'appli refait ta team. Ton avis passe avant les classements.
+- « Noter mes persos » : pour noter toute ta team d'un coup.
+- Tes avis sont gardés dans la sauvegarde.
+
+**« Jouable » est plus sévère**
+- Il faut 2 preuves différentes : le Top 20 officiel, le classement japonais ou plusieurs joueurs du haut du classement. Avant, une seule suffisait.
+- Nouveau mot : « Décevant », quand un vrai match l'a montré.
+
+**Corrigé**
+- Le bonus FESTIVAL comptait trop. Il mettait Goku (Mini) leader chez presque tous ceux qui ont peu de persos.
+- Les deux persos testés sont proposés moins souvent.
+
 ## 5.0 — 01/01/2027 (Android et iPhone)
 
 **Tout est mieux rangé**

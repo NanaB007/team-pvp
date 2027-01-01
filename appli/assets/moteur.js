@@ -33,13 +33,20 @@ const JOUE={"Exclusivité":1.5,FESTIVAL:1,"FESTIVAL 2":1,C:1.6,B:1.1,A:.9,S:.75,
 const FORCE=D.teams.force||{},POIDS_FORCE=.8,EXPO_JOUE=.5;
 /* JOUABLE pour de vrai ? De gros boosts ne suffisent pas : il faut que le perso sache se battre. PREUVE (donnees/force.py) dit ce qu'on a vu :
    o = rang dans le Top 20 officiel (il ne compte que les persos mis au combat), a = la saison d'avant, j = classement japonais, v = fois vu en combat, b = fois vu au banc.
-   Niveau 3 = prouve en combat, 2 = souvent joue, 1 = peu vu, 0 = pas de preuve. Verifie sur 21 teams du haut du classement, chacune retiree de ses propres preuves :
-   61 combattants sur 63 ont le niveau 2 ou 3. */
-const PREUVE=D.teams.preuve||{},POIDS_PREUVE=[.9,.95,1,1],PART_ZENKAI=.4;
+   Niveau 3 = au moins 2 preuves DIFFERENTES, 2 = une seule, 1 = peu vu, 0 = rien. Une seule preuve ne suffit pas : le duo Goku & Vegeta Bleu (10e du Top 20, mais vu dans
+   aucune team) a decu en vrai match le 01/01/2027. Verifie sur 21 teams du haut du classement, chacune retiree de ses propres preuves : 55 combattants sur 63 ont le niveau 3. */
+const PREUVE=D.teams.preuve||{},POIDS_PREUVE=[.8,.87,.95,1],PART_ZENKAI=.4;
+/* TERRAIN : ce que de vrais matchs ont montre (donnees/equipes_meta.json). -1 = decevant en combat. MOI.avis : pareil, mais l'avis du joueur, et il passe avant. */
+const TERRAIN=D.teams.terrain||{},POIDS_AVIS={"-1":.55,1:1.1},POIDS_TERRAIN=.7;let AVIS={};
+/* AMI : match entre amis. L'aide du jeu cite les bonus de palier pour les combats classes, les combats au tresor et l'arene a 3, jamais pour les combats d'amis. */
+let AMI=false;const regler=m=>{AVIS=m?.avis||{};AMI=m?.mode==="ami"};
+const avisDe=c=>AVIS[c]||TERRAIN[c]?.n||0,poidsAvis=c=>POIDS_AVIS[AVIS[c]]||(TERRAIN[c]?.n<0?POIDS_TERRAIN:1);
 /* Un perso qui vient de recevoir son equipement exclusif passe une saison en palier C, meme peu joue (regle officielle, dblegends.net/news/5937).
    Palier C + exclusif + aucun classement : on ne peut pas dire qu'il est tres joue. */
 const JOUE_REGLE=1.2,parRegle=c=>{const p=PREUVE[c]||{};return D.paliers[0][c]==="C"&&!!EXCLU[c]&&!p.o&&!p.a&&!p.j&&!p.v};
-const niveauPreuve=c=>{const p=PREUVE[c]||{},t=D.paliers[0][c];return faibleRarete(P[c])?0:p.o||p.v?3:p.j||p.a||t==="C"&&!parRegle(c)?2:p.b||t==="B"||t==="C"||t==="Exclusivité"?1:0};
+/** Combien de preuves DIFFERENTES : Top 20 officiel, classement japonais, vu par plusieurs joueurs classes (et vu souvent compte double). */
+const sources=c=>{const p=PREUVE[c]||{};return (p.o||p.a?1:0)+(p.j?1:0)+(p.v>=2?1:0)+(p.v>=4?1:0)};
+const niveauPreuve=c=>{const p=PREUVE[c]||{},t=D.paliers[0][c],s=sources(c);return faibleRarete(P[c])?0:s>1?3:s?2:p.v||p.b||t==="B"||t==="C"||t==="Exclusivité"?1:0};
 /** Les classements montrent le perso AVEC son Zenkai : sans lui, il ne garde qu'une part de sa reputation. */
 const eveil=(c,zk)=>P[c].zk?PART_ZENKAI+(1-PART_ZENKAI)*Math.min(zk||0,7)/7:1;
 /** Nom court, lisible sur une petite carte : « Super Saiyan 4 Son Goku & Vegeta » -> « Goku & Vegeta SS4 ». */
@@ -71,18 +78,21 @@ function gain(z,i,tout){let t=0;for(const b of z)if((tout&&!b.zk)||touche(b,i))f
 const INFO={};
 function info(c){return INFO[c]??={...P[c],ts:new Set(P[c].ts),roles:P[c].t.filter(t=>TYPES.includes(t))}}
 
+/* FESTIVAL : un tres gros bonus (+200 % de degats) donne a 2 vieux persos. A .7, il mettait Goku (Mini) leader de 11 petits comptes sur 12 :
+   il a decu en vrai match le 01/01/2027. Une seule vraie team classee le joue. */
+const FESTIVAL=.5;
 function effetPalier(p,r,e,zk){
-  const b=D.paliers[1][p];if(!b)return 1;const [d,g]=b[zk?1:0];let x=(1+d/300)*(1+g/200);
-  return x**(p.startsWith("FESTIVAL")?.7:.3);      // le bonus LL du palier Exclusivite a ete retire du jeu le 23/12/2026
+  const b=D.paliers[1][p];if(!b||AMI)return 1;const [d,g]=b[zk?1:0];let x=(1+d/300)*(1+g/200);
+  return x**(p.startsWith("FESTIVAL")?FESTIVAL:.3);      // le bonus LL du palier Exclusivite a ete retire du jeu le 23/12/2026
 }
-const reputation=(c,zk)=>{const j=parRegle(c)?JOUE_REGLE:JOUE[D.paliers[0][c]]??JOUE_INCONNU,v=eveil(c,zk);return (j>1?1+(j-1)*v:j)**EXPO_JOUE*(1+POIDS_FORCE*(FORCE[c]||0)*v)*POIDS_PREUVE[niveauPreuve(c)]};
-function preparer(compte){
+const reputation=(c,zk)=>{const j=parRegle(c)?JOUE_REGLE:AMI&&/^FEST/.test(D.paliers[0][c])?JOUE_INCONNU:JOUE[D.paliers[0][c]]??JOUE_INCONNU,v=eveil(c,zk);return (j>1?1+(j-1)*v:j)**EXPO_JOUE*(1+POIDS_FORCE*(FORCE[c]||0)*v)*POIDS_PREUVE[niveauPreuve(c)]};
+function preparer(compte){if(compte.avis||compte.mode)regler(compte);
   const I={};
   for(const c in compte.persos){
     if(!P[c])continue;
     const [e,zk]=compte.persos[c],i=info(c),m=D.meta[c],force=Math.max(P[c].f[Math.min(e||0,14)],1);
     I[c]={...i,code:c,e:e||0,zenkai:zk||0,meta:m,zz:[...boostsDe(c,e||0),...zenkaiDe(c,zk)],
-      valeur:force*(RARETE[i.r]||1)*(1+(META[m]||0)*TIER_LIST)*reputation(c,zk)*(1+RECENT*Math.min(i.id/idMax,1)**3)*(1+ZENKAI_PERSO*(zk||0))*peuEtoiles(e||0)*partExclu(c,compte)*effetPalier(D.paliers[0][c],i.r,e||0,zk)};
+      valeur:force*(RARETE[i.r]||1)*(1+(META[m]||0)*TIER_LIST)*reputation(c,zk)*(1+RECENT*Math.min(i.id/idMax,1)**3)*(1+ZENKAI_PERSO*(zk||0))*peuEtoiles(e||0)*partExclu(c,compte)*effetPalier(D.paliers[0][c],i.r,e||0,zk)*poidsAvis(c)};
   }
   return I;
 }
@@ -341,17 +351,21 @@ const placeDe=n=>n===1?"1er":n+"e";
     Les seuils viennent des vrais combattants du haut du classement : 37 sur 39 ont 5 etoiles ou plus, et tous ceux qui ont un Zenkai sont au rang 4 ou plus. */
 function jouabilite(c,e,zk,compte){
   if(!P[c])return null;const p=PREUVE[c]||{},t=D.paliers[0][c],n=niveauPreuve(c),pour=[],faut=[],x=compte?etatExclu(c,compte):EXCLU[c]?"?":"";
+  const av=AVIS[c]||0,te=TERRAIN[c],mal=avisDe(c)<0;
+  if(av)pour.push(av>0?"Ton avis : il se bat bien.":"Ton avis : décevant en match.");
+  if(te&&av<=0)pour.push("Testé en vrai match : il "+te.t+".");
   if(p.o)pour.push(placeDe(p.o)+" perso le plus joué au combat (Top 20 officiel).");
-  if(p.v)pour.push("Vu "+p.v+" fois au combat chez les joueurs du haut du classement.");
+  if(p.v)pour.push(p.v>1?"Vu "+p.v+" fois au combat chez les joueurs du haut du classement.":"Vu 1 seule fois au combat chez les joueurs du haut du classement.");
   if(p.j)pour.push(placeDe(p.j)+" du classement PvP japonais.");
   if(!p.o&&p.a)pour.push(placeDe(p.a)+" du Top 20 officiel la saison d'avant.");
   if(t==="C"&&!parRegle(c))pour.push("Palier C : très joué ces deux dernières saisons.");
   if(!pour.length)pour.push(faibleRarete(P[c])?"Un "+(P[c].r==="HERO"?"HERO":"EXTREME")+" ne se bat pas en combat classé. Il sert seulement au banc.":p.b?"Vu au banc chez les meilleurs joueurs, mais pas au combat.":t==="C"?"Palier C, mais ça peut venir de son nouvel équipement exclusif. Il n'est dans aucun classement.":t==="B"?"Palier B : un peu joué cette saison. Il n'est dans aucun classement.":t==="Exclusivité"?"Il est récent : pas encore assez de combats pour juger.":"Je ne l'ai vu au combat dans aucun classement.");
+  if(n===2)pour.push("C'est sa seule preuve : pas assez pour être sûr.");
   faut.push({ok:e>=5,t:e>=5?"Assez d'étoiles":"5 étoiles ou plus (il en a "+e+")"});
   if(P[c].zk)faut.push({ok:zk>=4,t:zk>=7?"Zenkai 7":zk>=4?"Zenkai "+zk+" : ça marche, vise le 7":"Son Zenkai, au rang 4 ou plus"+(zk?" (il est au rang "+zk+")":"")});
   if(x)faut.push({ok:x==="oui"?true:x==="?"?null:false,t:x==="oui"?"Son équipement exclusif":"Son équipement exclusif : « "+EXCLU[c].nom+" »"});
   const pret=faut.every(f=>f.ok!==false);
-  return {n,pret,mot:faibleRarete(P[c])?"Banc seulement":n>0&&!pret?"À monter":n>1?"Jouable":n?"À tester":"Pas prouvé",etat:n>1&&pret?"ok":n===1&&pret?"":"non",pour,faut,iv:!!P[c].iv};
+  return {n,pret,avis:av,mot:faibleRarete(P[c])?"Banc seulement":mal?"Décevant":n>0&&!pret?"À monter":n>2||av>0?"Jouable":n?"À tester":"Pas prouvé",etat:mal?"non":(n>2||av>0)&&pret?"ok":n>0&&pret?"":"non",pour,faut,iv:!!P[c].iv};
 }
 const ficheExclu=(c,compte)=>EXCLU[c]?{etat:etatExclu(c,compte),k:EXCLU[c].k,nom:EXCLU[c].nom,image:EXCLU[c].image,ou:EXCLU[c].ou,plus:Math.round(EXCLU[c].g*100)}:null;
 /** Les exclusifs que le joueur n'a pas et qui rendraient sa team plus forte : chaque perso est essaye, avec, a toutes les places. */
@@ -560,6 +574,6 @@ function quiPorte(images,persos){
   const l=images.map(nomImage).filter(Boolean);if(l.length<4)return null;
   const t=CODES.filter(c=>l.every(k=>(PAR_NOM[k]||[]).some(e=>peut(e,c)))),a=t.filter(c=>c in persos);return a.length===1?a[0]:t.length===1?t[0]:null;
 }
-return {jouabilite,exclu:(c,compte)=>ficheExclu(c,compte),horsListe,quiPorte,recoConnu:c=>!!RECOS[c],etat,calculerProud,completer,equipements,portables,montrerTeam,topOfficiel,calculer,catalogue,stats,apprendre,ajouterEquip,nomImage,porte:(c,k)=>(PAR_NOM[k]||[]).some(e=>peut(e,c)),nomEquip:k=>PAR_NOM[k]?.[0]?.nom||"",images:k=>[...new Set((PAR_NOM[k]||[]).map(e=>e.i.replace(/\.\w+$/,"")+(k.endsWith("+")?"+":"")))],verifier,age:c=>P[c].id<9000?P[c].id:0,connu:c=>!!P[c],nom:c=>P[c]?.n||"",image:c=>P[c]?.i||"",imageEquip:k=>PAR_NOM[k]?.[0]?.i||""};
+return {regler,jouabilite,exclu:(c,compte)=>ficheExclu(c,compte),horsListe,quiPorte,recoConnu:c=>!!RECOS[c],etat,calculerProud,completer,equipements,portables,montrerTeam,topOfficiel,calculer,catalogue,stats,apprendre,ajouterEquip,nomImage,porte:(c,k)=>(PAR_NOM[k]||[]).some(e=>peut(e,c)),nomEquip:k=>PAR_NOM[k]?.[0]?.nom||"",images:k=>[...new Set((PAR_NOM[k]||[]).map(e=>e.i.replace(/\.\w+$/,"")+(k.endsWith("+")?"+":"")))],verifier,age:c=>P[c].id<9000?P[c].id:0,connu:c=>!!P[c],nom:c=>P[c]?.n||"",image:c=>P[c]?.i||"",imageEquip:k=>PAR_NOM[k]?.[0]?.i||""};
 })();
 if(typeof module!=="undefined")module.exports=Moteur;

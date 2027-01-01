@@ -50,7 +50,8 @@ def preuves(teams):
 if __name__ == "__main__":
     m, e = json.load(open(M, encoding="utf8")), json.load(open(E, encoding="utf8"))
     f = calculer(e["top"]["teams"])
-    m["force"], m["top20"], m["preuve"] = f, OFFICIEL, preuves(e["top"]["teams"])
+    m["force"], m["top20"], m["preuve"] = f, OFFICIEL, preuves(e["top"]["teams"] + e["top"].get("anciennes", {}).get("teams", []))
+    m["terrain"] = e.get("terrain", {})
     m["tiers"] = {n: [x for x, v in f.items() if a <= v < b] for n, a, b in (("Z", .6, 9), ("S", .35, .6), ("A", .05, .35))}
     m["top20_source"] = "dblegends.net/news/1628 (Festival Duel 2026 saison 2, publie le 24/12/2026)"
     m["maj"] = "2026-12-31"

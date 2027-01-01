@@ -136,7 +136,7 @@ main{overflow-x:clip}
 .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;text-align:center}.trois>div{display:grid;justify-items:center;align-content:start;gap:5px}.trois .ico{width:78px;height:78px;border-radius:18px}.trois>div>b{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .trois .etoiles{font-size:11px;letter-spacing:0;white-space:nowrap;margin:0}
 .heros .avis{white-space:nowrap;padding-left:9px;padding-right:9px}.joue{margin:10px 0 4px;padding-left:20px}.joue li{margin:5px 0;line-height:1.4}.egale .trois2{display:flex;align-items:center;gap:12px;margin:12px 0}.egale .trois2 .ico{width:66px;height:66px;border-radius:17px}.egale .trois2>b{color:var(--or);font-size:15px}
-.oui-non{display:flex;gap:10px;margin-top:8px}.oui-non button{min-width:84px}.exclu .tete{margin-top:12px}
+.oui-non{display:flex;gap:10px;margin-top:8px}.oui-non button{min-width:84px}.noter{flex-wrap:wrap}.noter button{flex:1 1 auto;min-height:46px;white-space:nowrap;padding-left:10px;padding-right:10px}.noter button[aria-pressed=true]{background:linear-gradient(180deg,var(--ora),var(--orb));color:#1b1304}.avis-l{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.avis-l+.avis-l{margin-top:4px}.match{margin:0 0 20px}.match .choix{margin:0}.match p{margin:10px 2px 0}.exclu .tete{margin-top:12px}
 .banc3{display:flex;align-items:center;gap:10px;margin-bottom:12px}.proposition .actions{margin-top:14px}
 .carte h4{margin:14px 0 8px;font-size:14px;color:var(--gris,#b9bdc8);font-weight:600}.liste>.proposition{min-width:0}.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}.mp{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:6px}
 .mp-p{position:relative;display:grid;justify-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;font:inherit;min-height:48px}.mp-p .ico{width:84px;height:84px;border-radius:19px}.petit .mp-p .ico{width:68px;height:68px}.mp-p .couronne{top:-9px;font-size:12px;padding:2px 10px}.mp-p b{font-size:14px;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -277,9 +277,9 @@ const questionExclu=()=>{const l=MOBILE?D.team.filter(p=>p.exclu?.etat==="?"):[]
   l.map(p=>el("div","tete",objet(p.exclu),el("div","",el("b","",p.exclu.nom),el("p","gris","Pour "+p.nom+" ("+p.couleur+")"),el("div","oui-non",clic(el("button","plein petit","Oui"),()=>repondreExclu(p.code,p.exclu.k,true)),clic(el("button","vide2 petit","Non"),()=>repondreExclu(p.code,p.exclu.k,false)))))))};
 /** Un combattant qui n'est pas pret, ou jamais vu au combat : on le dit tout de suite. */
 const alerteJoue=()=>{const l=D.team.filter(p=>p.combat&&p.joue&&p.joue.etat!=="ok");return l.length>0&&el("div","carte manque",el("h3","","À savoir avant de jouer"),l.map(p=>{const m=p.joue.faut.filter(f=>f.ok===false);
-  return el("div","tete",face(p,"s"),el("div","",el("b","",p.nom+" ("+p.couleur+")"),el("p","gris",p.joue.n>0&&m.length?"Il lui manque : "+m.map(f=>f.t.charAt(0).toLowerCase()+f.t.slice(1)).join(", ")+".":p.joue.pour[0]+(p.joue.n?" Teste-le avant.":" Mais c'est le meilleur choix que tu as.")))) }),l.some(p=>p.joue.faut.some(f=>f.ok===false))&&el("p","gris","Une erreur d'étoiles ou de Zenkai ? Touche-le dans « Persos »."))};
+  return el("div","tete",face(p,"s"),el("div","",el("b","",p.nom+" ("+p.couleur+")"),el("p","gris",p.joue.mot==="Décevant"?p.joue.pour[0]+" Mais c'est le meilleur choix que tu as.":p.joue.n>0&&m.length?"Il lui manque : "+m.map(f=>f.t.charAt(0).toLowerCase()+f.t.slice(1)).join(", ")+".":p.joue.pour[0]+(p.joue.n?" Teste-le avant.":" Mais c'est le meilleur choix que tu as.")))) }),l.some(p=>p.joue.faut.some(f=>f.ok===false))&&el("p","gris","Une erreur d'étoiles ou de Zenkai ? Touche-le dans « Persos »."))};
 /** Deux teams presque aussi fortes : le calcul n'est pas assez precis pour trancher, c'est au joueur de choisir. */
-const egale=()=>{const x=D.proche;return MOBILE&&!CHOIX&&x&&el("div","carte egale",el("h3","","Deux combattants se valent"),el("div","trois2",face(x.sort),el("b","","ou"),face(x.entre)),
+const egale=()=>{const x=D.proche;return MOBILE&&!CHOIX&&x&&x.entre.joue.mot!=="Décevant"&&el("div","carte egale",el("h3","","Deux combattants se valent"),el("div","trois2",face(x.sort),el("b","","ou"),face(x.entre)),
   el("p","","Avec "+x.entre.nom+" ("+x.entre.couleur+") à la place de "+x.sort.nom+" ("+x.sort.couleur+"), ta team garde "+Math.min(99,Math.floor(x.part*100))+" % de sa force."),x.entre.joue.etat!=="ok"&&el("div","",avis(x.entre.joue)),
   el("p","gris","C'est trop proche pour trancher. Joue celui que tu maîtrises le mieux."),
   el("div","actions",clic(el("button","vide2","Voir l'autre team"),async()=>{choisir({avec:x.entre.code,deja:[D.team.filter(p=>p.combat).map(p=>p.code)],commun:2});await aller("team")})))};
@@ -298,6 +298,22 @@ function aFaire(){
 }
 /** Les 2 boutons du haut : ce qu'on fait le plus avec une team. */
 const boutonsTeam=()=>{if(!MOBILE)return null;const c=BULLE&&Android.placer;return el("div","cote",c&&clic(el("button","plein","Copier dans le jeu"),copierDansLeJeu),clic(el("button",c?"vide2":"plein","Autres teams"),()=>vueCreer()))};
+/** Les bonus de saison ne comptent pas entre amis : la meilleure team peut changer. */
+const typeMatch=()=>MOBILE&&el("div","match",choix([["","Match classé"],["ami","Entre amis"]],MOI.mode||"",async k=>{if(k===(MOI.mode||""))return;MOI.mode=k;if(!CHOIX?.proud)choisir(null);sauver();await aller("team")}),MOI.mode==="ami"&&el("p","gris","Entre amis, pas de bonus de saison."));
+/** Apres un vrai match, le joueur dit comment ses persos se sont battus (MOI.avis : 1 ou -1). Son avis passe avant les classements. */
+const notation=(a,c,f,court)=>el("div","oui-non noter",[[1,court?"Bien":"Il se bat bien"],[-1,"Décevant"]].map(([n,t])=>{const b=clic(el("button","vide2 petit",t),()=>{const o={...a};if(o[c]===n)delete o[c];else o[c]=n;f(o)});b.setAttribute("aria-pressed",a?.[c]===n);return b}));
+async function appliquerAvis(a){
+  const avant=JSON.stringify(MOI),ch=CHOIX,t=D.team.filter(p=>p.combat),dur=Object.keys(a).some(c=>a[c]<0&&MOI.avis?.[c]!==a[c]);
+  MOI.avis=a;if(dur&&CHOIX&&!CHOIX.proud)choisir(null);sauver();$("fiche").close();await aller("team",true);if(!D)return;
+  const n=D.team.filter(p=>p.combat),parti=t.find(p=>!n.some(q=>q.code===p.code)),entre=n.find(p=>!t.some(q=>q.code===p.code));
+  dire(parti&&entre?entre.nom+" ("+entre.couleur+") remplace "+parti.nom+" ("+parti.couleur+").":dur?"C'est noté. Mais c'est encore ton meilleur choix.":"C'est noté.",()=>{MOI=JSON.parse(avant);choisir(ch);sauver();aller("team",true)});
+}
+function noter(){
+  let a={...MOI.avis};const ici=D.team.filter(p=>p.combat||p.jouable),autres=Object.keys(a).filter(c=>MOI.persos[c]&&!ici.some(p=>p.code===c)),cat=autres.length?Moteur.catalogue(MOI).persos.filter(p=>autres.includes(p.code)):[],z=el("div","liste");
+  const un=p=>el("div","avis-l",face(p,"s"),el("div","",el("b","",p.nom+" ("+p.couleur+")"),notation(a,p.code,o=>{a=o;dessiner()},true))),dessiner=()=>z.replaceChildren(...[...ici.map(un),cat.length>0&&el("h3","sous","Déjà notés"),...cat.map(un)].filter(Boolean));dessiner();
+  ouvrir(el("h2","","Après ton match"),el("p","","Comment tes persos se sont-ils battus ?"),el("p","gris","« Décevant » : je le propose moins. Ton avis passe avant les classements."),z,el("div","actions",clic(el("button","plein","Refaire ma team"),()=>appliquerAvis(a))));
+}
+const apresMatch=()=>MOBILE&&bloc("Après un match","Un perso t'a déçu ? Dis-le : je refais ta team.",el("div","barre",clic(el("button","vide2","Noter mes persos"),noter)));
 function vueTeam(){
   if(D.team.length<6)return montrer(vide());
   const w=D.pourquoi;
@@ -306,16 +322,16 @@ function vueTeam(){
     boutonsTeam(),el("div","carte regarde",el("b","","Mode PROUD"),clic(el("button","vide2 petit","Mode normal"),async()=>{proudC=false;choisir(null);await aller("team")})),
     bloc("PROUD · Équipe A","Round 1. Ton leader est ici.",el("div","rang",D.team.slice(0,3).map(heros))),bloc("PROUD · Équipe B","Round 2. Elle se bat aussi, avec ses équipements.",el("div","rang",D.team.slice(3).map(heros))),
     bloc("Si vous êtes à 1 partout","Pour le 3e round, joue ces 3 persos."+(w.trioChef?"":" Ton leader n'y est pas : son bonus de leader ne compte plus."),el("article","carte",el("div","trois",w.trioC.map(q).map(p=>el("div","",face(p),el("b","",p.nom)))))),
-    sansSac()||questionExclu(),sansPierres(),bloc("À faire en premier","Touche une ligne pour voir comment.",aFaire()),barreEvites(),bloc("Pourquoi cette team ?","",pt("Équipe A",w.a),pt("Équipe B",w.b),note(piedDePage())))}
+    sansSac()||questionExclu(),sansPierres(),bloc("À faire en premier","Touche une ligne pour voir comment.",aFaire()),apresMatch(),barreEvites(),bloc("Pourquoi cette team ?","",pt("Équipe A",w.a),pt("Équipe B",w.b),note(piedDePage())))}
   montrer(
-    boutonsTeam(),CHOIX&&el("div","carte regarde",el("b","",D.titre),clic(el("button","vide2 petit","Revenir à la meilleure"),async()=>{choisir(null);await aller("team")})),
+    boutonsTeam(),typeMatch(),CHOIX&&el("div","carte regarde",el("b","",D.titre),clic(el("button","vide2 petit","Revenir à la meilleure"),async()=>{choisir(null);await aller("team")})),
     bloc("Les 3 combattants","Touche un perso pour voir ses détails.",el("div","rang",D.team.filter(p=>p.combat).map(heros)),sansSac()||questionExclu(),alerteJoue(),egale(),svg('<path d="M12 20V5M5 12l7-7 7 7"/>',"fleche")),
     D.soutien?bloc("Le banc : du soutien","Ils boostent tes 3 combattants. Pas besoin d'équipements.",el("div","rang",D.team.filter(p=>!p.combat).map(heros)))
     :bloc("Le banc","Ils donnent leurs boosts. « Peut combattre » : tu peux aussi le choisir avant un combat.",el("div","rang",D.team.filter(p=>!p.combat).map(heros))),
     sansPierres(),
-    bloc("À faire en premier","Touche une ligne pour voir comment.",aFaire()),barreEvites(),
+    bloc("À faire en premier","Touche une ligne pour voir comment.",aFaire()),apresMatch(),barreEvites(),
     bloc("Pourquoi cette team ?","",el("div","",w.tags.length?puce("✓ Même famille : "+w.tags.join(", "),"ok"):puce("Pas de famille commune","non"),puce(w.couleurs+" couleur"+(w.couleurs>1?"s":"")+" différente"+(w.couleurs>1?"s":""),w.couleurs>1?"ok":""),w.danger&&puce("Attention aux adversaires "+w.danger+"s","non"),D.soutien?puce("✓ Banc de soutien : boosts au maximum","ok"):puce((3+D.team.filter(p=>p.jouable).length)+" persos sur 6 peuvent combattre",D.team.some(p=>p.jouable)?"ok":""),puce(w.ll?"✓ Bonus LL ou LEGEND":"Pas de bonus LL ou LEGEND",w.ll?"ok":"non")),
-      plus("Que veut dire « Jouable » ?",el("p","gris","Jouable : les meilleurs joueurs se battent avec lui, et tu as ce qu'il lui faut."),el("p","gris","À tester : on le voit peu en combat."),el("p","gris","À monter : il lui manque des étoiles, son Zenkai ou son équipement exclusif."),el("p","gris","Touche le perso pour voir pourquoi.")),note(piedDePage())));
+      plus("Que veut dire « Jouable » ?",el("p","gris","Jouable : au moins 2 classements le montrent au combat, et tu as ce qu'il lui faut."),el("p","gris","À tester : une seule preuve, ou presque rien. Essaie-le avant."),el("p","gris","À monter : il lui manque des étoiles, son Zenkai ou son équipement exclusif."),el("p","gris","Décevant : il a déçu dans un vrai match."),el("p","gris","Touche le perso pour voir pourquoi.")),note(piedDePage())));
 }
 // ---- plusieurs teams fortes, au choix
 let TEAMS=[],creer=false,tour=0;
@@ -423,7 +439,7 @@ function ajouterTeams(l){
 let plusStats=false;
 /** Une team de la meta, en grand : les 6 persos et leurs equipements. t = [[code,etoiles,zenkai] x 6] */
 function carteTeam(t,nom,proud,seul,banc){
-  const T=Moteur.montrerTeam(t,MOI,proud);if(!T)return null;const n=T.persos.filter(p=>p.a_toi).length,pur=!proud&&(banc?banc==="s":T.soutien),bat=T.persos.filter(p=>p.combat),sur=bat.filter(p=>Moteur.jouabilite(p.code,7,7,null).n>1).length;
+  const T=Moteur.montrerTeam(t,MOI,proud);if(!T)return null;const n=T.persos.filter(p=>p.a_toi).length,pur=!proud&&(banc?banc==="s":T.soutien),bat=T.persos.filter(p=>p.combat),sur=bat.filter(p=>Moteur.jouabilite(p.code,7,7,null).n>2).length;
   if(pur)for(const p of T.persos)if(!p.combat)p.equip=[];
   const un=p=>el("div","mp"+(p.a_toi?"":" pas"),clic(el("button","mp-p",p.leader&&el("span","couronne","Leader"),face(p),el("b","",p.nom)),()=>ficheMeta(p)),etoiles(p.etoiles),p.equip.length>0&&el("div","mp-e",p.equip.map(e=>objet(e,"s"))));
   return el("article","carte proposition",el("div","entete",el("h3","",seul?nom:nom+" · "+T.titre)),el("h4","",proud?"Équipe A":"Combattants"),el("div","six",T.persos.slice(0,3).map(un)),el("h4","",proud?"Équipe B":"Banc"),el("div",proud?"six":"six petit",T.persos.slice(3).map(un)),
@@ -463,7 +479,8 @@ let metaO="teams",PROUDS=null;
 /** Personne ne publie de classement des teams PROUD : l'appli les calcule avec tous les persos du jeu. */
 function teamsProud(){
   if(PROUDS)return PROUDS;const c={persos:{},sac:[]},deja=[];for(const p of Moteur.catalogue(MOI).persos)c.persos[p.code]=[7,p.peut_zenkai?7:0,0];
-  PROUDS=[];for(let i=0;i<3;i++){const d=Moteur.calculerProud(c,deja.length?{deja,commun:2}:null);if(!d.team.length)break;deja.push(d.team.map(p=>p.code));PROUDS.push(d.team.map(p=>[p.code,7,p.zenkai]))}return PROUDS;
+  PROUDS=[];Moteur.regler(null);      // la meta, sans l'avis du joueur
+  for(let i=0;i<3;i++){const d=Moteur.calculerProud(c,deja.length?{deja,commun:2}:null);if(!d.team.length)break;deja.push(d.team.map(p=>p.code));PROUDS.push(d.team.map(p=>[p.code,7,p.zenkai]))}Moteur.regler(MOI);return PROUDS;
 }
 function vueMeta(){
   const m=D.meta;if(!m)return montrer(vide());
@@ -614,7 +631,7 @@ function restaurer(){
       const i=z.value.indexOf("{"),d=JSON.parse(z.value.slice(i,z.value.lastIndexOf("}")+1)),o=d.moi;if(d.format!==2||!o||typeof o.persos!=="object"||!Array.isArray(o.sac))throw 0;
       const num=v=>Array.isArray(v)&&v.every(x=>Number.isInteger(x)&&x>=0);
       MOI={compte:"Mon téléphone",source:"ecran",lu_le:"sauvegarde du "+String(d.le||"").slice(0,12),persos:Object.fromEntries(Object.entries(o.persos).filter(([c,v])=>Moteur.connu(c)&&num(v))),
-        sac:o.sac.filter(s=>s&&Moteur.nomEquip(s.k)).map(s=>({...Moteur.ajouterEquip(s.k),...(/^[vjrn]{2,4}$/.test(s.p||"")?{p:s.p}:{}),...(s.x?{x:1}:{})})),...(o.sans&&typeof o.sans==="object"?{sans:Object.fromEntries(Object.keys(o.sans).filter(c=>Moteur.connu(c)).map(c=>[c,1]))}:{}),recp:Object.fromEntries(Object.entries(o.recp||{}).filter(([c,v])=>Moteur.connu(c)&&Array.isArray(v)&&v.every(k=>Moteur.porte(c,k)))),...(Array.isArray(o.evite)?{evite:o.evite.filter(c=>Moteur.connu(c))}:{})};
+        sac:o.sac.filter(s=>s&&Moteur.nomEquip(s.k)).map(s=>({...Moteur.ajouterEquip(s.k),...(/^[vjrn]{2,4}$/.test(s.p||"")?{p:s.p}:{}),...(s.x?{x:1}:{})})),...(o.sans&&typeof o.sans==="object"?{sans:Object.fromEntries(Object.keys(o.sans).filter(c=>Moteur.connu(c)).map(c=>[c,1]))}:{}),recp:Object.fromEntries(Object.entries(o.recp||{}).filter(([c,v])=>Moteur.connu(c)&&Array.isArray(v)&&v.every(k=>Moteur.porte(c,k)))),...(Array.isArray(o.evite)?{evite:o.evite.filter(c=>Moteur.connu(c))}:{}),...(o.mode==="ami"?{mode:"ami"}:{}),...(o.avis&&typeof o.avis==="object"?{avis:Object.fromEntries(Object.entries(o.avis).filter(([c,n])=>Moteur.connu(c)&&(n===1||n===-1)))}:{})};
       if(d.releve&&Array.isArray(d.releve.l)){RELEVE={base:d.releve.base!==false,l:d.releve.l.filter(x=>x&&Array.isArray(x.t)&&x.t.length===6&&x.t.every(y=>Moteur.connu(y[0])))};garderR()}
       sauver();await listeComptes();await aller("team");ouvrir(el("h2","","C'est restauré !"),el("p","",Object.keys(MOI.persos).length+" persos et "+MOI.sac.length+" équipements."));
     }catch{m.textContent="Ce texte n'est pas une sauvegarde complète. Copie-le en entier, du début à la fin."}})));
@@ -633,7 +650,7 @@ function proposerAppli(a){
 function quoiDeNeuf(){
   const v="@@VERSION@@",a=memo.lire("version_vue");if(a===v)return;try{memo.garder("version_vue",v)}catch{}
   if(!a&&!Object.keys(MOI.persos).length)return;
-  ouvrir(el("h2","","Version "+v+" installée !"),el("p","gris","Voilà ce qui a changé."),el("div","etapes",[!MOI.sac.length&&["Tes équipements sont vides","Scanne leur liste : le bouton est dans « Ma team », sous tes 3 combattants."],["« Scanner », toujours en haut","Le même bouton sur toutes les pages."],["« Copier dans le jeu » en premier","Il est en haut de « Ma team ». À côté : « Autres teams »."],["Jouable, ou pas ?","Chaque combattant dit s'il est vraiment joué, et ce qu'il lui faut."],["« À faire » se touche","Tu arrives au bon endroit dans « À farmer »."],["Une erreur ? « Annuler »","Un message te laisse revenir en arrière."]].filter(Boolean).map(([a,b])=>el("p","",el("b","",a),b))));
+  ouvrir(el("h2","","Version "+v+" installée !"),el("p","gris","Voilà ce qui a changé."),el("div","etapes",[!MOI.sac.length&&["Tes équipements sont vides","Scanne leur liste : le bouton est dans « Ma team », sous tes 3 combattants."],["Classé ou entre amis ?","Le choix est en haut de « Ma team ». Entre amis, pas de bonus de saison : ta team peut changer."],["Un perso t'a déçu ?","Touche-le, puis « Décevant ». Je refais ta team."],["« Jouable » est plus sévère","Il faut maintenant 2 preuves différentes."],["Goku (Mini) bleu et Goku & Vegeta Bleu","Testés en vrai match : ils encaissent mal. Je les propose moins."]].filter(Boolean).map(([a,b])=>el("p","",el("b","",a),b))));
 }
 window.majRecue=t=>{
   const m=majManuel;majManuel=false;
@@ -667,11 +684,12 @@ function copierDansLeJeu(autre){
 function fiche(p){
   ouvrir(el("div","tete",face(p),el("div","",el("h2","",p.nom),etoiles(p.etoiles),el("div","sorte",sorte(p)),p.zenkai?puce("Zenkai "+p.zenkai,"o"):null,p.niveau?puce("Niveau "+p.niveau):null)),
     (p.combat||p.jouable)&&blocJoue(p.joue),
+    MOBILE&&(p.combat||p.jouable)&&[el("h3","","Tu l'as joué ? Ton avis :"),notation(MOI.avis,p.code,appliquerAvis)],
     !p.combat&&el("p","gris","Il aide "+p.aide.length+" combattant"+(p.aide.length>1?"s":"")+" sur 3."),
     p.combat||p.equip.length?[el("h3","","Ses équipements (ceux que tu as)"),p.equip.length?p.equip.map(e=>el("div","tete",objet(e,"s"),el("div","",el("b","",e.nom),el("div","",pierres(e.p),e.gain!==undefined&&puce("Force +"+e.gain+" %","ok"),conseilP(e.p),e.exclu?puce("Exclusif : pour lui seul","o"):!!e.reco&&puce("Recommandé par le jeu","o"),accord(e))))):el("p","gris",MOBILE&&!MOI.sac.length?"Je ne connais pas encore tes équipements. Scanne leur liste.":"Tu n'as aucun équipement pour lui.")]:null,
     p.exclu?.etat==="non"&&[el("h3","","Il lui manque son équipement exclusif"),el("div","tete",objet(p.exclu,"s"),el("div","",el("b","",p.exclu.nom),p.exclu.ou.slice(0,1).map(o=>el("p","ou",lieu(o))),el("div","oui-non",clic(el("button","vide2 petit","Je l'ai maintenant"),()=>{$("fiche").close();repondreExclu(p.code,p.exclu.k,true)}))))],
     plus("Son boost pour la team",el("p","boost",propre(p.z)||"Pas lu.")),
-    plus("Son bonus de saison",el("div","",pucePalier(p.palier)),el("p","gris",p.palier==="C"?"Il est très joué : le jeu ne lui donne pas de bonus. Ce n'est donc pas un mauvais signe.":"En combat classé, moins un perso est joué, plus son bonus est grand. Ça change à chaque saison.")),
+    plus("Son bonus de saison",el("div","",pucePalier(p.palier)),el("p","gris",MOBILE&&MOI.mode==="ami"?"Ce bonus compte en combat classé. Entre amis, je ne le compte pas.":p.palier==="C"?"Il est très joué : le jeu ne lui donne pas de bonus. Ce n'est donc pas un mauvais signe.":"En combat classé, moins un perso est joué, plus son bonus est grand. Ça change à chaque saison.")),
     MOBILE&&el("div","actions",D.farm.some(x=>x.code===p.code)&&clic(el("button","vide2","Équipements à lui trouver"),()=>{$("fiche").close();sous="equip";farmQui=p.code;partir("farm")}),
       (p.combat||p.jouable)&&clic(el("button","vide2","Autres teams avec lui"),()=>creerAvec(p.code)),clic(el("button","vide2","Ne plus le proposer"),()=>eviter(p.code,true))));
   $("fiche").querySelectorAll("h3").forEach(h=>h.style.marginTop="18px");$("fiche").querySelectorAll(".tete+.tete").forEach(h=>h.style.marginTop="8px");
@@ -686,6 +704,7 @@ function modifier(x){
       x.peut_zenkai&&n>=7&&el("div","pas-a-pas",moins(()=>z=Math.max(0,z-1),"−"),el("div","",z?"Zenkai rang "+z:"Pas de Zenkai"),moins(()=>z=Math.min(7,z+1),"+")),
       (!x.a_toi||change)&&el("div","actions",clic(el("button","plein",x.a_toi?"Enregistrer":"Je l'ai"),()=>finir((x.a_toi?"Enregistré : ":"Ajouté : ")+nom,()=>API.perso(x,n,z)))),
       MOBILE&&blocJoue(Moteur.jouabilite(x.code,n,z,MOI)),
+      MOBILE&&x.a_toi&&!["HERO","EXTREME"].includes(x.rarete)&&[el("h3","sous","Tu l'as joué ? Ton avis :"),notation(MOI.avis,x.code,a=>finir(a[x.code]?"Noté : "+nom:"Avis enlevé : "+nom,()=>{MOI.avis=a;sauver()}))],
       el("div","actions",peut&&clic(el("button","vide2","Faire une team avec lui"),()=>creerAvec(x.code)),MOBILE&&x.a_toi&&clic(el("button","vide2",evites().includes(x.code)?"Le proposer à nouveau":"Ne plus le proposer"),()=>eviter(x.code,!evites().includes(x.code))),
         x.a_toi&&clic(el("button","vide2","Je ne l'ai pas"),()=>finir("Enlevé : "+nom,()=>API.perso(x,null)))));$("fiche").scrollTop=y;
   };dessiner();
@@ -696,11 +715,11 @@ async function creerAvec(c){$("fiche").close();if(page!=="team")venu={page,y:scr
 // ---- donnees : le PC (serveur local) ou le telephone (tout dans l'appli)
 const BULLE=MOBILE&&typeof Android!=="undefined",LIT=BULLE||WEB,LIRE="Scanner mes persos";
 const lireCompte=()=>{try{return JSON.parse(memo.lire("compte"))}catch{return null}};
-let MOI=MOBILE?(lireCompte()||{persos:{},sac:[]}):null;
+let MOI=MOBILE?(lireCompte()||{persos:{},sac:[]}):null;if(MOBILE)Moteur.regler(MOI);
 /* Avant la 4.1, la bulle confondait les equipements normaux et eveilles, et gardait les recommandes sans savoir pour quel perso : on repart d'un sac vide. */
 memo.garder("sac","41");
 function garder(){MOI.lu_le="modifié sur le téléphone";sauver()}
-function sauver(){D=null;CAT=null;TEAMS=[];try{memo.garder("compte",JSON.stringify(MOI))}catch{alert("Je n'ai pas pu enregistrer sur ce téléphone.")}}
+function sauver(){Moteur.regler(MOI);D=null;CAT=null;TEAMS=[];try{memo.garder("compte",JSON.stringify(MOI))}catch{alert("Je n'ai pas pu enregistrer sur ce téléphone.")}}
 const API=MOBILE?{
   comptes:async()=>[MOI.compte||"moi"],team:async()=>{let d=CHOIX?calcul(CHOIX):null;if(!d?.team.length){if(CHOIX)choisir(null,true);d=calcul(null)}return JSON.stringify(d)},catalogue:async()=>Moteur.catalogue(MOI),
   perso(x,n,z){if(n===null)delete MOI.persos[x.code];else MOI.persos[x.code]=[n,z||0,MOI.persos[x.code]?.[2]||0];garder()},

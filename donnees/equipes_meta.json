@@ -787,7 +787,76 @@
     ]
    ]
   ],
-  "bancs": "jsjjjjsssjjjj"
+  "bancs": "jsjjjjsssjjjj",
+  "anciennes": {
+   "date": "22/12/2026",
+   "teams": [
+    [
+     "DBL102-01L",
+     "DBL101-02U",
+     "DBL68-03U",
+     "DBL50-01S",
+     "DBL10-02S",
+     "DBL39-03S"
+    ],
+    [
+     "DBL102-01L",
+     "DBL66-01S",
+     "DBL75-01S",
+     "DBL101-02U",
+     "DBL36-01S",
+     "DBL68-03U"
+    ],
+    [
+     "DBL42-01U",
+     "DBL101-01L",
+     "DBL100-02L",
+     "DBL67-01S",
+     "DBL67-04S",
+     "DBL67-05S"
+    ],
+    [
+     "DBL101-02U",
+     "DBL101-01L",
+     "DBL67-01S",
+     "DBL75-01S",
+     "DBL68-03U",
+     "DBL102-01L"
+    ],
+    [
+     "DBL100-02L",
+     "DBL75-01S",
+     "DBL102-01L",
+     "DBL101-01L",
+     "DBL67-01S",
+     "DBL67-02S"
+    ],
+    [
+     "DBL101-02U",
+     "DBL102-01L",
+     "DBL68-03U",
+     "DBL67-01S",
+     "DBL101-01L",
+     "DBL75-01S"
+    ],
+    [
+     "DBL68-03U",
+     "DBL101-02U",
+     "DBL36-01S",
+     "DBL20-05S",
+     "DBL07-07S",
+     "DBL27-05S"
+    ],
+    [
+     "DBL42-01U",
+     "DBL67-01S",
+     "DBL100-02L",
+     "DBL102-02L",
+     "DBL101-01L",
+     "DBL102-01L"
+    ]
+   ]
+  }
  },
  "recos": {
   "DBL101-01L": [
@@ -854,5 +923,17 @@
    "EqIco_1969",
    "EqIco_1513+"
   ]
+ },
+ "terrain": {
+  "DBL41-01S": {
+   "n": -1,
+   "d": "01/01/2027",
+   "t": "prend trop de dégâts et n'en fait pas assez"
+  },
+  "DBL77-01S": {
+   "n": -1,
+   "d": "01/01/2027",
+   "t": "prend vraiment beaucoup de dégâts et n'en fait presque pas"
+  }
  }
 }

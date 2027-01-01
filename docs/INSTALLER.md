@@ -1,6 +1,6 @@
 # Installer Team PvP
 
-1. Sur ton téléphone, télécharge [TeamPvP-5.0.apk](../telecharger/TeamPvP-5.0.apk).
+1. Sur ton téléphone, télécharge [TeamPvP-5.1.apk](../telecharger/TeamPvP-5.1.apk).
 2. Ouvre le fichier. Android demande une autorisation : accepte pour cette fois.
 3. Touche **Installer**. Tu as déjà l'appli ? Installe par-dessus : tes persos sont gardés.
 
